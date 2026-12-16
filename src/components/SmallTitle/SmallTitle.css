@@ -1,30 +1,9 @@
-@font-face {
-    font-family: 'dancing';
-    src: url('../../assets/fonts/DancingScript-VariableFont_wght.ttf');
-}
-
-@font-face {
-    font-family: 'glassure';
-    src: url('../../assets/fonts/Glassure.otf');
-}
-
-@font-face {
-    font-family: 'calligraffitti';
-    src: url('../../assets/fonts/Calligraffitti-Regular.ttf');
-}
-
 @media (max-width: 767px) {
     .small-tree-title{
         display: flex;
         flex-direction: row;
         justify-content: center;
         /* width: 35vw; */
-    }
-    
-    .small-the{
-        font-size: 15px;
-        padding: 1em 0.3em 0px 1em;
-        vertical-align: top;
     }
     
     .small-tree-chronicles{
@@ -38,11 +17,6 @@
         font-size: 2em;
         letter-spacing: 2px;
     }
-    .small-the{
-        font-size: 15px;
-        padding-top: 2.3em;
-        padding-right: 0.3em;
-    }
 }
 @media (min-width: 1280px) {
     .small-tree-title{
@@ -50,12 +24,6 @@
         flex-direction: row;
         justify-content: center;
         /* width: 35vw; */
-    }
-    
-    .small-the{
-        font-size: 26px;
-        padding: 0em 0.3em 0px 0em;
-        vertical-align: top;
     }
     
     .small-tree-chronicles{
@@ -71,30 +39,42 @@
     flex-direction: row;
     justify-content: center;
     /* width: 35vw; */
+    cursor: pointer;
+    transition: filter 0.2s ease;
 }
 
-.small-the{
-    font-family: 'dancing';
-    display: flex;
-    justify-content: flex-start;
-    vertical-align: top;
-    z-index: 100;
-    color:var(--magic-yellow);
+.small-tree-title:hover,
+.nav-home-title:focus-visible .small-tree-title{
+    filter: drop-shadow(0 0 3px var(--magic-yellow))
+        drop-shadow(0 0 3px var(--magic-yellow));
+}
+
+.small-title-wordmark{
+    position: relative;
 }
 
 .small-tree-chronicles{
-    font-family: 'glassure';
+    visibility: hidden;
+}
+
+.small-tree-title-pixel-art{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.small-tree-title-pixel-art .ascii-art canvas{
+    color: var(--magic-yellow);
+}
+
+.small-tree-chronicles{
+    font-family: 'bugoth';
     display: flex;
     align-items: center;
     justify-content: center;
     color:var(--magic-yellow);
     z-index: 100;
 }
-
-/* .by-dina{
-    font-family: 'calligraffitti';
-    font-size: 26px;
-    display:flex;
-    justify-content: flex-end;
-    flex-direction: column;
-} */

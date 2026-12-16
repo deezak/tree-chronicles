@@ -1,0 +1,33 @@
+.login.container-fluid {
+  isolation: isolate;
+  position: relative;
+  background: transparent;
+  padding: 14% 15%;
+}
+
+.login.container-fluid .width-login-container {
+  flex: 0 0 100%;
+  max-width: 100%;
+  width: 100%;
+}
+
+.login.container-fluid::before,
+.login.container-fluid::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.login.container-fluid::before {
+  background-image: url("../assets/images/frame_quran.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  inset: 0;
+}
+
+.login.container-fluid::after {
+  background: rgba(18, 23, 21, 0.88);
+  inset: 17% 18%;
+}

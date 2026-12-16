@@ -1,67 +1,3 @@
-@font-face {
-    font-family: 'ruslan-display';
-    src: url('../../assets/fonts/RuslanDisplay-Regular.ttf');
-}
-
-/* @font-face {
-    font-family: 'bungee-inline';
-    src: url('../../assets/fonts/BungeeInline-Regular.ttf');
-} */
-
-@font-face {
-    font-family: 'crimson';
-    src: url('../../assets/fonts/CrimsonText-Regular.ttf');
-}
-
-@font-face {
-    font-family: 'poppins';
-    src: url('../../assets/fonts/Poppins-Regular.ttf');
-}
-/* 
-@font-face {
-    font-family: 'bungee-shade';
-    src: url('../../assets/fonts/BungeeShade-Regular.ttf');
-} */
-
-@font-face {
-    font-family: 'tropikal';
-    src: url('../../assets/fonts/Tropikal-Bold.otf');
-}
-
-@font-face {
-    font-family: 'cutout';
-    src: url('../../assets/fonts/Magazine-Cutouts-Font.ttf');
-}
-
-@font-face {
-	font-family: 'feelings';
-	src: url('../../assets/fonts/FeelingsOnOff.ttf');
-}
-
-@font-face {
-	font-family: 'justaword';
-	src: url('../../assets/fonts/Justaword.ttf');
-}
-
-@font-face {
-	font-family: 'standard';
-	src: url('../../assets/fonts/JosefinSans.ttf');
-}
-	
-
-    /* @font-face {
-    font-family: 'standard';
-    src: url('../../assets/fonts/raleway.ttf');
-    } */
-/* 
-.user-name{
-    font-family:"poppins";
-} */
-/* .log-out{
-     margin-bottom: 1rem; 
-    font-family:"poppins";
-
-} */
 @media (max-width: 767px) {
 }
 @media (min-width: 768px) and (max-width:1279px){
@@ -100,7 +36,7 @@
     color: var(--grey-accent);
   /* -webkit-text-stroke:0.2px rgba(0,0,0,0.8);  */
 
-    font-family: 'cutout';
+    font-family: 'bugoth';
 }
 
 .alt-list-right{
@@ -113,7 +49,7 @@
     justify-content: flex-end;
     align-items: center;
     /* font-size: 18px; */
-    font-family: "cutout";
+    font-family: "bugoth";
     /* font-weight: 500; */
 }
 

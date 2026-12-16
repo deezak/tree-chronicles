@@ -1,70 +1,32 @@
-import React, { useState, useEffect, useRef, Suspense  } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 // import BlogPost from '../components/BlogPost';
 import { ref, deleteObject } from "firebase/storage"; // Import for Firebase Storage
-import { collection, deleteDoc, doc, limit, startAfter, orderBy, query, getDocs } from 'firebase/firestore';
+import { collection, deleteDoc, doc, orderBy, query, getDocs } from 'firebase/firestore';
 import { db, storage } from '../firebase';
 import { toast } from "react-toastify";
-// import PaginationControls from '../components/PaginationControls/PaginationControls'; // Ensure correct import path
+import './Blogs.css';
 
 // Lazy load components
 const BlogPost = React.lazy(() => import('../components/BlogPost'));
-const PaginationControls = React.lazy(() => import('../components/PaginationControls/PaginationControls'));
 
 const Blogs = ({ setActive, user, active }) => {
     const [loading, setLoading] = useState(true);
     const [blogs, setBlogs] = useState([]);
-    // const [count, setCount] = useState(null);
-    const lastVisible = useRef(null);
-    const [noOfPages, setNoOfPages] = useState(null);
-    const [currentPage, setCurrentPage] = useState(1); // Track current page
-    const [perPage, setPerPage] = useState(6); // Number of blogs per page
 
 
     useEffect(() => {
-        const getBlogsData = async (page = 1) => {
+        const getBlogsData = async () => {
             setLoading(true);
             const blogRef = collection(db, "blogs");
-            let q = query(blogRef, orderBy("timestamp", "desc"), limit(perPage));
-    
-            if (page > 1 && lastVisible.current) {
-                // q = query(q, startAfter(lastVisible));
-                q = query(blogRef, orderBy("timestamp", "desc"), startAfter(lastVisible.current), limit(perPage));
-            }
-    
+            const q = query(blogRef, orderBy("timestamp", "desc"));
             const docSnapshot = await getDocs(q);
             setBlogs(docSnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
-            // setCount(docSnapshot.size);
-            // setLastVisible(docSnapshot.docs[docSnapshot.docs.length - 1] || null);
-            lastVisible.current = docSnapshot.docs[docSnapshot.docs.length - 1] || null;
             setLoading(false);
         };
-        
-        const getTotalBlogs = async () => {
-            const blogRef = collection(db, "blogs");
-            const docSnapshot = await getDocs(blogRef);
-            const totalBlogs = docSnapshot.size;
-            const totalPage = Math.ceil(totalBlogs / perPage);
-            setNoOfPages(totalPage);
-        };
-        getBlogsData(currentPage);
-        getTotalBlogs();
+
+        getBlogsData();
         setActive("blogs");
-        
-        // if(count >0)
-        //   console.log("COUNT:" + count);
-    }, [setActive, currentPage, perPage, lastVisible]);
-
-    useEffect(() => {
-        setPerPage(6);
-    },[setPerPage]);
-
-    // const getTotalBlogs = async () => {
-    //     const blogRef = collection(db, "blogs");
-    //     const docSnapshot = await getDocs(blogRef);
-    //     const totalBlogs = docSnapshot.size;
-    //     const totalPage = Math.ceil(totalBlogs / perPage);
-    //     setNoOfPages(totalPage);
-    // };
+    }, [setActive]);
 
     const handleDelete = async (id, imgUrls) => {
         if (window.confirm("Are you sure you want to delete this blog?")) {
@@ -87,16 +49,13 @@ const Blogs = ({ setActive, user, active }) => {
         }
     };
 
-    const handlePageChange = (newPage) => {
-        if (newPage >= 1 && newPage <= noOfPages) {
-            setCurrentPage(newPage);
-        }
-    };
-    // console.log(blogs);
-
     return (
-        <div>
-            <h2 className='latest-posts'>Latest Posts</h2>
+        <main className="blogs-page">
+            <header className="scrapbook-page-header">
+                {/* <p>THE TRAVEL ARCHIVE / FIELD NOTES</p> */}
+                <h2 className='latest-posts'>Latest Posts</h2>
+                {/* <span>Collected moments, places, and stories</span> */}
+            </header>
             {loading ? (
                 <div className="blocks-loading" style={{padding: "13vh 0 0 0"}}>
                     <div className="block-loading orange"></div>
@@ -104,19 +63,6 @@ const Blogs = ({ setActive, user, active }) => {
                 </div>
             ) : (
                 <div style={{ display: "block" }}>
-                    
-                    {/* <BlogPost
-                        className="blogs-flex"
-                        isMap={false}
-                        blogs={blogs}
-                        user={user}
-                        handleDelete={handleDelete}
-                    />
-                    <PaginationControls
-                        currentPage={currentPage}
-                        noOfPages={noOfPages}
-                        handlePageChange={handlePageChange}
-                    /> */}
                     <Suspense fallback={
                         <div className="blocks-loading" style={{padding: "13vh 0 0 0"}}>
                             <div className="block-loading orange"></div>
@@ -126,26 +72,15 @@ const Blogs = ({ setActive, user, active }) => {
                         <BlogPost
                         className="blogs-flex"
                         isMap={false}
+                        framed
                         blogs={blogs}
                         user={user}
                         handleDelete={handleDelete}
                         />
                     </Suspense>
-                    <Suspense fallback={<></>
-                        // <div className="blocks-loading" style={{padding: "13vh 0 0 0"}}>
-                        //     <div className="block-loading orange"></div>
-                        //     <div className="block-loading blue"></div>
-                        // </div>
-                    }>
-                        <PaginationControls
-                        currentPage={currentPage}
-                        noOfPages={noOfPages}
-                        handlePageChange={handlePageChange}
-                        />
-                    </Suspense>
                 </div>
             )}
-        </div>
+        </main>
     );
 };
 

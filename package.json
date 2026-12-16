@@ -23,6 +23,7 @@
     "babel-plugin-macros": "^3.1.0",
     "bootstrap": "^5.3.3",
     "cdbreact": "^1.5.18",
+    "cobe": "^2.0.1",
     "css-select": "^5.1.0",
     "d3-color": "^3.1.0",
     "d3-geo-projection": "^4.0.0",
