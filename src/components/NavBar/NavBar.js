@@ -1,15 +1,14 @@
 import React, {useState, useRef} from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './NavBar.css';
 // import { useState } from "react";
 // import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import useWindowSize from '../../components/useWindowSize';
 import SideBar from '../SideBar/SideBar';
-import { useLocation } from 'react-router-dom';
 import SmallTitle from '../SmallTitle/SmallTitle';
 
 const NavBar = ({setActive, user, handleLogout, isDetail}) => {
-  const location = useLocation(); // Get the current route
+  const location = useLocation();
   const resetButtonRef = useRef(null);
   // const [active, setActive] = useState("home");
   const { width } = useWindowSize();
@@ -102,14 +101,13 @@ const NavBar = ({setActive, user, handleLogout, isDetail}) => {
         <nav style={{display:"flex", justifyContent:"space-between", width:"100%", height:"100%", alignItems:"center"}}>
           <ul className ="list-left"> 	
 
-          {(location.pathname === '/blogs' || location.pathname === '/maps'
-          || location.pathname === '/about' || location.pathname === '/login'
-          || location.pathname === '/ask-me') && <SmallTitle />}
-
-            <li onClick={() => setActive("home") }>
-              <Link to="/">Home</Link>
-              <img className="overlay-markup" src="./220.png" alt="Overlay Circle" />
+            {location.pathname !== '/' && (
+              <li className="nav-home-item" onClick={() => setActive("home")}>
+                <Link to="/" className="nav-home-title" aria-label="Home">
+                  <SmallTitle />
+                </Link>
               </li>
+            )}
             
             
             <li onClick={() => setActive("blogs")}>
@@ -129,7 +127,7 @@ const NavBar = ({setActive, user, handleLogout, isDetail}) => {
               </li>
 
             <li onClick={() => setActive("ask-me")}>
-              <Link to="/ask-me">Ask Me Anything!</Link>
+              <Link to="/ask-me">DinaGPT</Link>
               <img className="overlay-markup" src="./220.png" alt="Overlay Circle" />
             </li>
 

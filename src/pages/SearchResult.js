@@ -102,7 +102,7 @@ const SearchResult=({ user }) => {
           <BlogPost blogs={searchResults} user={user} />
         ) : (
           <>
-            {/* <div style={{ color: "whitesmoke" }}>No results found</div> */}
+            {/* <div style={{ color: "var(--grey-accent)" }}>No results found</div> */}
             <img src="./server-trans-white.png" alt="No Results Found" className="mx-server"></img>
           </>
         )}

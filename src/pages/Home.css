@@ -5,3 +5,34 @@
     background-repeat: no-repeat;
     background-size: auto 100vh;
 } */
+
+.Home-Page {
+  isolation: isolate;
+  position: relative;
+}
+
+@media (min-width: 1280px) {
+  .Home-Page-desktop {
+    align-items: center;
+    display: grid;
+    grid-template-columns: 54% 46%;
+    width: 100vw;
+  }
+
+  .Home-Page-desktop > .big-title {
+    max-width: 100%;
+    padding-left: 4vw;
+  }
+}
+
+.Home-Page::after {
+  /* background: url('../assets/images/ornamental-right-corner.png') right bottom / 100% 100% no-repeat; */
+  bottom: 0;
+  content: '';
+  height: 82vh;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  width: 60vw;
+  z-index: -1;
+}

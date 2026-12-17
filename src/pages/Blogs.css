@@ -1,0 +1,79 @@
+.blogs-page {
+  background-color: #e8dfc9;
+  background-image:
+    linear-gradient(rgba(242, 235, 218, 0.74), rgba(242, 235, 218, 0.74)),
+    url("../assets/images/43.jpg");
+  background-position: center;
+  background-size: cover;
+  min-height: calc(100vh - 90px);
+  padding: clamp(24px, 5vw, 64px) clamp(14px, 4vw, 56px) 72px;
+}
+
+.scrapbook-page-header {
+  color: #363126;
+  margin: 0 auto clamp(28px, 5vw, 58px);
+  max-width: 1200px;
+  position: relative;
+  text-align: center;
+}
+
+.scrapbook-page-header::before {
+  /* background: url("../assets/images/frame_quran.png") center / 100% 100% no-repeat; */
+  content: "";
+  height: clamp(54px, 8vw, 94px);
+  left: clamp(4px, 5vw, 58px);
+  opacity: 0.68;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) rotate(-2deg);
+  width: clamp(60px, 9vw, 106px);
+}
+
+.scrapbook-page-header::after {
+  /* border-bottom: 1px dashed rgba(54, 49, 38, 0.45); */
+  bottom: -18px;
+  content: "";
+  left: 8%;
+  position: absolute;
+  right: 8%;
+}
+
+.scrapbook-page-header > p {
+  color: #766b54;
+  font-family: "bugoth", sans-serif;
+  font-size: clamp(0.65rem, 1vw, 0.85rem);
+  letter-spacing: 0.2em;
+  margin: 0 0 0.3rem;
+}
+
+.scrapbook-page-header .latest-posts {
+  color: #28251f;
+  display: block;
+  font-family: "bugoth", sans-serif;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+  text-shadow: 2px 2px 0 rgba(138, 113, 70, 0.2);
+}
+
+.scrapbook-page-header > span {
+  color: #6f614a;
+  display: inline-block;
+  font-family: "feelings", serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  margin-top: 0.55rem;
+  transform: rotate(-1deg);
+}
+
+.blocks-loading {
+  min-height: 35vh;
+}
+
+@media (max-width: 767px) {
+  .blogs-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}

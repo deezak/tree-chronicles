@@ -9,7 +9,7 @@ const AskMe = ({ setActive }) => {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: "Hi! Ask me anything about a place, experience, or travel tip from my blog. I'll stick to what I've written.",
+      content: "Hi I'm DinaGPT! Ask me anything about a place, experience, or travel tip from my blog. I'll stick to what I've written.",
       sources: [],
     },
   ]);
@@ -68,11 +68,11 @@ const AskMe = ({ setActive }) => {
   return (
     <main className="ask-me-page">
       <header className="ask-me-heading">
-        <h1>ASK ME ANYTHING!</h1>
+        <h1>DinaGPT</h1>
         {/* <p>Travel questions, answered with stories and details from my blog.</p> */}
       </header>
 
-      <section className="ask-me-chat" aria-label="Ask Me Anything travel chat">
+      <section className="ask-me-chat" aria-label="DinaGPT travel chat">
         <div className="ask-me-messages" aria-live="polite">
           {messages.map((message, index) => (
             <article

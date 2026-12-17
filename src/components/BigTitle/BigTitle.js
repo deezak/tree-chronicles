@@ -1,36 +1,53 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './BigTitle.css';
-import '../../../src/'
-import useWindowSize from '../../components/useWindowSize';
+import AsciiArt from '../ui/AsciiArt';
 
 const BigTitle = () => {
-  const { width } = useWindowSize();
-  const isMobile = width < 768;
-  const isTablet = width >= 768 && width < 1280;
-  const isDesktop = width >= 1280;
-  return (
-    <div>
-       {isMobile && <div className="big-title">
-          
-          <div className="tree-chronicles">
-          <div className="the">the</div>
-            <span>JAsMiNe</span> <span>AlleYs</span>
-            </div>
-          {/* <div className= "by-dina"> by Dina</div> */}
-        </div>}
-        {isTablet && <div className="big-title">
-          <div className="the">the</div>
-          <div className="tree-chronicles"><span>JAsMiNe</span> <span>AlleYs</span></div>
-          {/* <div className= "by-dina"> by Dina</div> */}
-        </div>}
-        {isDesktop && <div className="big-title">
-          <div className="the">the</div>
-          <div className="tree-chronicles"><span>JAsMiNe</span> <span>AlleYs</span></div>
-          {/* <div className= "by-dina"> by Dina</div> */}
-        </div>}
+  const [replayKey, setReplayKey] = useState(0);
+  const replayAnimation = () => setReplayKey((key) => key + 1);
+
+  const renderPixelTitle = (text) => (
+    <div className="big-title-pixel-art" onMouseEnter={replayAnimation}>
+      <AsciiArt
+        key={`main-${replayKey}`}
+        text={text}
+        mode="pixel"
+        animation="scramble"
+        columns={250}
+        fontSize={60}
+        loop={false}
+        textAlign="left"
+        ariaLabel={`The ${text.replace(/\s+/g, ' ')}`}
+      />
     </div>
-   
-  )
+  );
+
+  const renderPixelTitle2 = (text) => (
+    <div className="little-title-pixel-art" onMouseEnter={replayAnimation}>
+      <AsciiArt
+        key={`small-${replayKey}`}
+        text={text}
+        mode="pixel"
+        animation="scramble"
+        columns={60}
+        fontSize={30}
+        loop={false}
+        textAlign="left"
+        ariaLabel={`The ${text.replace(/\s+/g, ' ')}`}
+      />
+    </div>
+  );
+
+  return (
+    <div className="big-title">
+      <div className="tree-chronicles">
+        <div className="the">
+          {renderPixelTitle2('The')}
+        </div>
+        {renderPixelTitle('Tree\nChronicles')}
+      </div>
+    </div>
+  );
 }
 
 export default BigTitle

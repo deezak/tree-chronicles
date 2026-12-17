@@ -1,4 +1,36 @@
 
+@font-face {
+  font-family: 'bugoth';
+  src: url('./assets/fonts/BuGothicHybrid.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'gothpixel';
+  src: url('./assets/fonts/OldEnglishGothicPixelRegular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'feelings';
+  src: url('./assets/fonts/FeelingsOnOff.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'loveletters';
+  src: url('./assets/fonts/NilliesLoveLetters.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 html{
   padding: 0;
   margin: 0;
@@ -28,8 +60,9 @@ body::before {
 	left: 0;
 	width: 100%;
 	height: 100%;
-	 /* background-image: url('./assets/images/collage.jpg'); */
-	background-repeat: no-repeat;
+	 background-image: url('./assets/images/collageE.jpg');
+	/* background-image: url('./assets/images/43.jpg'); */
+   background-repeat: no-repeat;
 	 /* background-size:cover; */
 	background-position: center center;
 	
@@ -41,6 +74,7 @@ body::before {
   @media (max-width: 767px) {
     body::before {
       background-image: url('./assets/images/collageE.jpg');
+      /* background-image: url('./assets/images/43.jpg'); */
       background-size:cover;
       /* background-attachment: scroll; */
       }
@@ -49,13 +83,15 @@ body::before {
   @media (min-width: 768px) and (max-width:1279px){
     body::before {
       background-image: url('./assets/images/collageE.jpg');
+      /* background-image: url('./assets/images/43.jpg'); */
       background-size:cover;
       background-attachment: fixed;
       }
   }
   @media (min-width: 1280px) {
 		body::before {
-			background-image: url('./assets/images/collageE.jpg');
+      background-image: url('./assets/images/collageE.jpg');
+			/* background-image: url('./assets/images/43.jpg'); */
       background-size:cover;
       background-attachment: fixed;
 			}
@@ -63,8 +99,7 @@ body::before {
     }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: 'bugoth', sans-serif;
 }
 
 #root{

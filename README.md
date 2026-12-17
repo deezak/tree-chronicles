@@ -16,9 +16,9 @@ Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 The page will reload when you make changes.\
 You may also see any lint errors in the console.
 
-## Ask Me Anything!
+## DinaGPT
 
-The **Ask Me Anything!** page (`/ask-me`) lets visitors ask travel questions
+The **DinaGPT** page (`/ask-me`) lets visitors ask travel questions
 using only information from articles published on The Tree Chronicles. It is
 available from the desktop navigation and the mobile menu.
 

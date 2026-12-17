@@ -1,0 +1,12 @@
+.ascii-art {
+  max-width: 100%;
+}
+
+.ascii-art canvas {
+  color: var(--magic-yellow);
+  display: block;
+  height: auto;
+  image-rendering: pixelated;
+  max-width: 100%;
+  width: 100%;
+}
