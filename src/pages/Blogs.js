@@ -63,6 +63,19 @@ const Blogs = ({ setActive, user, active }) => {
                 </div>
             ) : (
                 <div style={{ display: "block" }}>
+                    
+                    {/* <BlogPost
+                        className="blogs-flex"
+                        isMap={false}
+                        blogs={blogs}
+                        user={user}
+                        handleDelete={handleDelete}
+                    />
+                    <PaginationControls
+                        currentPage={currentPage}
+                        noOfPages={noOfPages}
+                        handlePageChange={handlePageChange}
+                    /> */}
                     <Suspense fallback={
                         <div className="blocks-loading" style={{padding: "13vh 0 0 0"}}>
                             <div className="block-loading orange"></div>
