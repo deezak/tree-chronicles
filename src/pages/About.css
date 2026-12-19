@@ -1,7 +1,3 @@
-  @font-face {
-		font-family: 'glassure';
-		src: url('../assets/fonts/Glassure.otf');
-	}
   /* small mobile */
   @media (max-width: 426px) {
     .squiggle{
@@ -31,7 +27,7 @@
     }
 
     .disclaimer h3{
-      font-family: 'glassure';
+      font-family: 'bugoth';
       color:var(--magic-yellow);
       font-style: normal;
       text-align: center;
@@ -40,8 +36,7 @@
   
     .disclaimer {
       color: var(--grey-accent);
-      /* font-family: "IM Fell French Canon"; */
-      font-family: "standard";
+      font-family: "feelings";
       font-size: 16px;
       font-weight:300;
       font-style: italic;
@@ -60,7 +55,7 @@
       font-weight: 500;
       /* text-shadow: 0px 0px 0.4em; */
       font-size: 2.5em;
-      font-family: 'glassure';
+      font-family: 'bugoth';
     }
     .all-flight-info{
       display: flex;
@@ -88,7 +83,7 @@
       /* max-width: 75vw; */
       text-align: left;
       /* height:350px; */
-      text-transform: uppercase;
+      /* text-transform: uppercase; */
       width: 100%;
       flex-direction: column;
       justify-content: center;
@@ -108,11 +103,11 @@
       color: #A2A2A2;
       font-size: 12px;
       margin-bottom:0em;
-      font-family: "cutout";
+      font-family: "bugoth";
     }
     .ticket.dark {
       /* background-color: var(--dark-complement); */
-      background-image: url("../assets/images/textures/blackcrinkle.jpg");
+      background-image: url("../assets/images/rectangle-crinkle-paper.png");
       background-size: cover;
       color: white;
       box-shadow: 0px 0px 25px #ffffff0f;
@@ -150,7 +145,7 @@
     }
 
     .disclaimer h3{
-      font-family: 'glassure';
+      font-family: 'bugoth';
       color:var(--magic-yellow);
       font-style: normal;
       text-align: center;
@@ -159,8 +154,7 @@
   
     .disclaimer {
       color: var(--grey-accent);
-      /* font-family: "IM Fell French Canon"; */
-      font-family: "standard";
+      font-family: "feelings";
       font-size: 16px;
       font-weight:300;
       font-style: italic;
@@ -180,7 +174,7 @@
       font-weight: 500;
       /* text-shadow: 0px 0px 0.4em; */
       font-size: 3em;
-      font-family: 'glassure';
+      font-family: 'bugoth';
     }
     .all-flight-info{
       display: flex;
@@ -208,7 +202,7 @@
       /* max-width: 75vw; */
       text-align: left;
       /* height:350px; */
-      text-transform: uppercase;
+      /* text-transform: uppercase; */
       width: 100%;
       flex-direction: column;
       justify-content: center;
@@ -228,11 +222,11 @@
       color: #A2A2A2;
       font-size: 12px;
       margin-bottom:0em;
-      font-family: "cutout";
+      font-family: "bugoth";
     }
     .ticket.dark {
       /* background-color: var(--dark-complement); */
-      background-image: url("../assets/images/textures/blackcrinkle.jpg");
+      background-image: url("../assets/images/rectangle-crinkle-paper.png");
       background-size: cover;
       color: white;
       box-shadow: 0px 0px 25px #ffffff0f;
@@ -267,7 +261,7 @@
     }
 
     .disclaimer h3{
-      font-family: 'glassure';
+      font-family: 'bugoth';
       color:var(--magic-yellow);
       font-style: normal;
       text-align: center;
@@ -276,8 +270,7 @@
   
     .disclaimer {
       color: var(--grey-accent);
-      /* font-family: "IM Fell French Canon"; */
-      font-family: "standard";
+      font-family: "feelings";
       font-size: 16px;
       font-weight:300;
       font-style: italic;
@@ -298,7 +291,7 @@
       font-weight: 500;
       /* text-shadow: 0px 0px 0.4em; */
       font-size: 3em;
-      font-family: 'glassure';
+      font-family: 'bugoth';
     }
     .all-flight-info{
       display: flex;
@@ -329,7 +322,7 @@
       /* max-width: 75vw; */
       text-align: left;
       /* height:350px; */
-      text-transform: uppercase;
+      /* text-transform: uppercase; */
       width: 100%;
       flex-direction: column;
       justify-content: center;
@@ -349,11 +342,11 @@
       color: #A2A2A2;
       font-size: 12px;
       margin-bottom:0em;
-      font-family: "cutout";
+      font-family: "bugoth";
     }
     .ticket.dark {
       /* background-color: var(--dark-complement); */
-      background-image: url("../assets/images/textures/blackcrinkle.jpg");
+      background-image: url("../assets/images/rectangle-crinkle-paper.png");
       color: white;
       background-size: contain;
       box-shadow: 0px 0px 25px #ffffff0f;
@@ -391,7 +384,7 @@
     max-width: 75vw;
     text-align: left;
     /* height:350px; */
-    text-transform: uppercase;
+    /* text-transform: uppercase; */
     width: 100%;
     flex-direction: row;
     justify-content: center;
@@ -399,7 +392,7 @@
 
   }
   .ticket.dark {
-    background-image: url("../assets/images/textures/blackcrinkle.jpg");
+    background-image: url("../assets/images/rectangle-crinkle-paper.png");
     color: white;
     box-shadow: 0px 0px 25px #ffffff0f;
     background-size: cover;
@@ -428,7 +421,6 @@
     /* text-shadow: 0px 8px 20px rgba(0, 0, 0, 0.9); */
     font-size: 1.8em;
     font-weight: 600;
-    /* font-family: 'glassure'; */
     width: 100%;
     display: flex;
     padding-bottom: 76%;
@@ -467,7 +459,7 @@
   .ticket-body p {
     color: #A2A2A2;
     font-size: 12px;
-    font-family: "cutout";
+    font-family: "bugoth";
   }
   .all-flight-info{
     display: flex;
@@ -503,7 +495,7 @@
     font-weight: 500;
     /* text-shadow: 0px 0px 0.4em; */
     font-size: 3.5em;
-    font-family: 'glassure';
+    font-family: 'bugoth';
   }
   .ticket-body:before,
   .ticket-body:after {
@@ -532,7 +524,7 @@
   }
   
   .disclaimer h3{
-    font-family: 'glassure';
+    font-family: 'bugoth';
     color:var(--magic-yellow);
     font-style: normal;
     text-align: center;
@@ -542,8 +534,7 @@
 
   .disclaimer {
     color: var(--grey-accent);
-    /* font-family: "IM Fell French Canon"; */
-    font-family: "standard";
+    font-family: "feelings";
     font-size: 1em;
     font-weight: 200;
     text-align: center;
@@ -581,6 +572,4 @@
 
    /* body { */
     /* background-color: #FFB563; */
-    /* font-family: "Montserrat", "Helvetica Neue", "Open Sans", "Arial";
-    font-weight: 300; */
   /* } */

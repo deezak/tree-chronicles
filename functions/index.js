@@ -96,7 +96,7 @@ exports.askBlogBot = onCall(
     try {
       snapshot = await getFirestore().collection('blogs').get();
     } catch (error) {
-      logger.error('Failed to retrieve blog posts for Ask Me Anything', error);
+      logger.error('Failed to retrieve blog posts for DinaGPT', error);
       throw new HttpsError('unavailable', 'I could not load the blog posts. Please try again.');
     }
 
@@ -140,7 +140,7 @@ exports.askBlogBot = onCall(
           },
           body: JSON.stringify({
             systemInstruction: {
-              parts: [{ text: 'You are Ask Me Anything!, a travel assistant for The Tree Chronicles. You are strictly limited to the blog excerpts supplied for each answer.' }],
+              parts: [{ text: 'You are DinaGPT, a travel assistant for The Tree Chronicles travel blog. You are strictly limited to the blog excerpts supplied for each answer.' }],
             },
             contents: [{ role: 'user', parts: [{ text: prompt }] }],
             generationConfig: { temperature: 0.2, maxOutputTokens: 700 },
@@ -148,7 +148,7 @@ exports.askBlogBot = onCall(
         }
       );
     } catch (error) {
-      logger.error('Gemini request failed for Ask Me Anything', error);
+      logger.error('Gemini request failed for DinaGPT', error);
       throw new HttpsError('unavailable', 'The blog assistant is temporarily unavailable. Please try again.');
     }
 

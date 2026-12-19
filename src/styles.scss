@@ -1,91 +1,4 @@
 $yellow:#f5bc04;
-// @font-face {
-//     font-family: 'ruslan-display';
-//     src: url('../src/assets/fonts/RuslanDisplay-Regular.ttf');
-// }
-// @font-face {
-//     font-family: 'bungee-shade';
-//     src: url('../src/assets/fonts/BungeeShade-Regular.ttf');
-// }
-// @font-face {
-//     font-family: 'squada';
-//     src: url('../src/assets/fonts/SquadaOne-Regular.ttf');
-// }
-
-// @font-face {
-//     font-family: 'bungee';
-//     src: url('../src/assets/fonts/Bungee-Regular.ttf');
-// }
-
-@font-face {
-    font-family: 'poppins';
-    src: url('../src/assets/fonts/Poppins-Regular.ttf');
-
-}
-	
-@font-face {
-	font-family: 'glassure';
-	src: url('../src/assets/fonts/Glassure.otf');
-}
-
-@font-face {
-	font-family: 'calligraffitti';
-	src: url('../src/assets/fonts/Calligraffitti-Regular.ttf');
-}
-
-@font-face {
-	font-family: 'poppins-med';
-	src: url('../src/assets/fonts/Poppins-Medium.ttf');
-}
-
-	// @font-face {
-	// 	font-family: 'babylonica';
-	// 	src: url('../src/assets/fonts/Babylonica-Regular.ttf');
-	// }
-	
-@font-face {
-	font-family: 'glassure';
-	src: url('../src/assets/fonts/Glassure.otf');
-}
-
-@font-face {
-	font-family: 'calligraffitti';
-	src: url('../src/assets/fonts/Calligraffitti-Regular.ttf');
-}
-
-@font-face {
-	font-family: 'gela';
-	src: url('../src/assets/fonts/GelaTrialVF.ttf');
-}
-@font-face {
-	font-family: 'tropikal';
-	src: url('../src/assets/fonts/Tropikal-Bold.otf');
-}
-@font-face {
-	font-family: 'cutout';
-	src: url('../src/assets/fonts/Magazine-Cutouts-Font.ttf');
-}
-
-@font-face {
-	font-family: 'justaword';
-	src: url('../src/assets/fonts/Justaword.ttf');
-}
-
-@font-face {
-	font-family: 'feelings';
-	src: url('../src/assets/fonts/FeelingsOnOff.ttf');
-}
-
-
-@font-face {
-	font-family: 'standard';
-	src: url('../src/assets/fonts/JosefinSans.ttf');
-}
-// @font-face {
-// 	font-family: 'standard';
-// 	src: url('../src/assets/fonts/raleway.ttf');
-// }
-	
 :root {
     --magic-yellow:#ffe550;
 	--yellow-dark: #d2b138; 
@@ -93,7 +6,8 @@ $yellow:#f5bc04;
 	--whimsyPink:#e36bae;
 	--dark-complement:#0f0d0a;
 	--outline-color: #414141;
-	--grey-accent: #e3e3e3cf;
+	--grey-accent: #373737cf;
+	--off-white: #e3e2e2;
 }
 
 @mixin border-radius($radius) {
@@ -150,7 +64,7 @@ $yellow:#f5bc04;
   
   /* Define scrollbar thumb hover color */
   :root {
-	--scrollbar-thumb-hover-color: var(--yellow-dark);
+	--scrollbar-thumb-hover-color: var(--magic-yellow);
   }
   
   /* Define scrollbar width and height */
@@ -207,7 +121,7 @@ $yellow:#f5bc04;
 	}
 	.blog.container-fluid{
 		width: 100vw;
-		font-family: 'cutout';
+		font-family: 'bugoth';
 		padding: 1vh 3vw 0vh 3vw;
 		color:var(--dark-complement);
 		background: var(--dark-complement);
@@ -222,12 +136,12 @@ $yellow:#f5bc04;
 		padding-bottom: 30px;
 		padding-top: 30px;
 		width: 75vw;
-		font-family: 'standard';
-		color:var(--grey-accent);
+		font-family: 'feelings';
+		color:var(--off-white);
 		background:var(--dark-complement);
 	}
 	.btn-sign-in {
-		background:var(--yellow-dark);
+		background:var(--magic-yellow);
 		@include border-radius(0!important);
 		color: var(--dark-complement);
 		padding: 10px 20px!important;
@@ -461,7 +375,7 @@ $yellow:#f5bc04;
 }
 
 .btn-sign-up:hover {
-    background: var(--yellow-dark);
+    background: var(--magic-yellow);
 }
 
 .blog-form input:focus {
@@ -477,7 +391,7 @@ $yellow:#f5bc04;
 }
 
 .btn-add {
-    background: var(--yellow-dark) !important;
+    background: var(--magic-yellow) !important;
 	@include border-radius(0!important);
 	color: var(--dark-complement);
 	padding: 10px 50px!important;
@@ -520,13 +434,15 @@ $yellow:#f5bc04;
 	line-height: 1.6em;
 	text-align: justify;
 	white-space: pre-line;
+	font-family: 'feelings';
   }
   .p-text-start::first-letter{
+	font-family: 'gothpixel';
 	font-size: 4em; /* Increase the size of the first letter */
 	float: left; /* Floats the first letter to the left of the paragraph */
 	line-height: 0.8em; /* Keeps the large letter's line-height normal */
 	margin-right: 10px; /* Adds some spacing between the large letter and text */
-	font-weight: bold; /* Make the first letter bold */
+	// font-weight: bold; /* Make the first letter bold */
 	color: #000; 
   }
   //tablet
@@ -554,7 +470,7 @@ $yellow:#f5bc04;
 	}
 	.blog.container-fluid{
 		width: 85vw;
-		font-family: 'cutout';
+		font-family: 'bugoth';
 		padding: 6vh 3vw 2vh 3vw;
 		color:var(--dark-complement);
 		background: var(--dark-complement);
@@ -569,12 +485,12 @@ $yellow:#f5bc04;
 		padding-bottom: 30px;
 		padding-top: 30px;
 		width: 50vw;
-		font-family: 'standard';
+		font-family: 'feelings';
 		color:var(--grey-accent);
 		background:var(--dark-complement);
 	}
 	.btn-sign-in {
-		background:var(--yellow-dark);
+		background:var(--magic-yellow);
 		@include border-radius(0!important);
 		color: var(--dark-complement);
 		padding: 10px 50px!important;
@@ -696,7 +612,7 @@ $yellow:#f5bc04;
 		}
 		.blog.container-fluid{
 			width: 60vw;
-			font-family: 'cutout';
+			font-family: 'bugoth';
 			padding: 6vh 3vw 2vh 3vw;
 			color:var(--dark-complement);
 			background: var(--dark-complement);
@@ -711,12 +627,12 @@ $yellow:#f5bc04;
 			padding-bottom: 30px;
 			padding-top: 30px;
 			width: 30vw;
-			font-family: 'standard';
+			font-family: 'feelings';
 			color:var(--grey-accent);
 			background:var(--dark-complement);
 		}
 		.btn-sign-in {
-			background:var(--yellow-dark);
+			background:var(--magic-yellow);
 			@include border-radius(0!important);
 			color: var(--dark-complement);
 			padding: 10px 50px!important;
@@ -820,16 +736,16 @@ $yellow:#f5bc04;
 	// width:37vw;
 }
 .placecounter-label{
-	font-family: "standard";
+	font-family: "bugoth";
 	// font-weight: 400;
 	color:var(--grey-accent);
 }
 .placecounter-number{
-	font-family: "cutout";
+	font-family: "gothpixel";
 	// font-weight: 800;
 	color: var(--magic-yellow);
 	// font-size: 68px;
-	// text-transform: uppercase;
+	// text-transform: lowercase;
 }
 .flex-across-counter{
 	display: flex;
@@ -863,8 +779,8 @@ $yellow:#f5bc04;
 	display: flex;
     justify-content: center;
 	// padding: 0vh 0vh 0vh 0vw;
-    font-family: "cutout";
-    color: whitesmoke;
+    font-family: "bugoth";
+    color: var(--off-white);
 }
 
 .layout-footer{
@@ -1014,7 +930,7 @@ main {
     font-size: 17px;
 	color: #222!important;
 	font-weight: 800;
-    font-family: "Poppins";
+    font-family: "feelings";
     text-decoration: none;
 	display: block;
 	height: 63px;
@@ -1047,7 +963,6 @@ main {
 	font-size: 18px;
     color: #8d8d8d;
 	display: block;
-    // font-family: "Poppins";
     text-decoration: none;
 
 }
@@ -1190,13 +1105,13 @@ main {
 		}
 
         h2 {
-            color: whitesmoke;
+            color: var(--grey-accent);
 			text-shadow: 0px 0px 9px rgba(0, 0, 0, 0.4);
 			font-weight: 300;
             .single & {
 				// font-size: 85px;
 				font-weight:400;
-				font-family: "standard";
+				font-family: "feelings";
 				// text-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
 			}
         }
@@ -1632,8 +1547,6 @@ main {
 }
 
 //search button
-@import url("https://fonts.googleapis.com/css?family=Raleway:400,400i,700");
-
 .search-box {
 //   font-size: 30px;
 //   border: solid 0.4em var(--grey-accent);
@@ -1647,7 +1560,7 @@ main {
 	background-color: rgba(0, 0, 0, 0);
 	color: #f0f0f0;
 	// text-transform: uppercase;
-	font-family: 'standard';
+	font-family: 'feelings';
 	font-weight: 200;
 	width: 2.5em;
 	height: 2.5em;
@@ -1730,7 +1643,7 @@ main {
     justify-content: center;
 	text-shadow: 0px 0px 2px rgba(0, 0, 0, 0.2);
 	padding: 3vh 0vh 1vh 0vw;
-    font-family: "cutout";
+    font-family: "bugoth";
     color: var(--grey-accent);
 	font-weight:300;
 

@@ -6,26 +6,19 @@ const PlaceCounter = ({ countryCount, cityCount, loading  }) => {
   const isMobile = width < 768;
   const isTablet = width >= 768 && width < 1280;
   const isDesktop = width >= 1280;
-  if (loading) {
-    return <div className="blocks-loading">
-        <div className="block-loading orange"></div>
-        <div className="block-loading blue"></div>
-      </div>
-  }
-
   return (
-    <div className="place" >
+    <div className="place" aria-busy={loading}>
       <div className= "flex-across-counter">
         <div className="counter-unit">
         {isDesktop && <h1 className='placecounter-label'>Countries Visited:</h1>}
         {(isMobile || isTablet) && <h1 className='placecounter-label'>Countries<br/>Visited:</h1>} 
-          <p className='placecounter-number'>{countryCount}</p>
+          <p className='placecounter-number'>{loading ? '—' : countryCount}</p>
           {/* <br/> */}
         </div>
         <div className="counter-unit">
         {isDesktop && <h1 className='placecounter-label'>Cities Visited:</h1>}
         {(isMobile || isTablet) && <h1 className='placecounter-label'>Cities<br/>Visited:</h1>} 
-          <p className='placecounter-number'>{cityCount}</p>
+          <p className='placecounter-number'>{loading ? '—' : cityCount}</p>
           {/* <br/> */}
         </div>
       </div>

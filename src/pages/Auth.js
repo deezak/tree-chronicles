@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import '../../src/styles.scss';
+import './Auth.css';
 import { toast } from 'react-toastify';
 import { auth } from '../firebase';
 // import { getFunctions, httpsCallable } from 'firebase/functions';
@@ -80,7 +81,7 @@ const handleAuth = async(e) => {
   return (
     <div className='login container-fluid mb-4'>
         <div className="">
-            <div className = "col-12 text-center" style={{fontFamily: 'cutout', fontSize:"2em"}}>
+            <div className = "col-12 text-center" style={{fontFamily: 'bugoth', fontSize:"2em"}}>
                 {!signUp ? "Sign In" : "Sign Up"}
 
             </div>
