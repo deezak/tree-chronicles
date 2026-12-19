@@ -13,6 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
       - run: |
           echo "import { initializeApp } from \"firebase/app\";" > src/firebase.js
           echo "import { getFirestore } from \"firebase/firestore\";" >> src/firebase.js
