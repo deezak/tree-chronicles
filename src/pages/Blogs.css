@@ -1,8 +1,8 @@
 .blogs-page {
-  background-color: #e8dfc9;
+  /* background-color: #e8dfc9; */
   background-image:
-    linear-gradient(rgba(242, 235, 218, 0.74), rgba(242, 235, 218, 0.74)),
-    url("../assets/images/43.jpg");
+    /* linear-gradient(rgba(242, 235, 218, 0.5), rgba(242, 235, 218, 0.5)), */
+    url("../assets/images/32.jpg");
   background-position: center;
   background-size: cover;
   min-height: calc(100vh - 90px);

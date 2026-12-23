@@ -16,9 +16,9 @@ const blog = {
   category: 'Travel',
 };
 
-const renderBlogPost = (framed) => render(
+const renderBlogPost = (framed, blogs = [blog]) => render(
   <MemoryRouter>
-    <BlogPost blogs={[blog]} framed={framed} />
+    <BlogPost blogs={blogs} framed={framed} />
   </MemoryRouter>
 );
 
@@ -43,11 +43,34 @@ test('places the scrapbook date in the top-right kicker', () => {
   expect(container.querySelector('.scrapbook-footer .scrapbook-kicker-date')).not.toBeInTheDocument();
 });
 
-test('chooses a stable paper background from the post id', () => {
-  const { container } = renderBlogPost(true);
+test('rotates paper backgrounds by card position', () => {
+  const blogs = Array.from({ length: 7 }, (_, index) => ({
+    ...blog,
+    id: `post-${index}`,
+  }));
+  const { container } = renderBlogPost(true, blogs);
 
-  expect(container.querySelector('.scrapbook-card'))
-    .toHaveClass('scrapbook-paper--2');
-  expect(container.querySelector('.scrapbook-frame'))
-    .toHaveClass('scrapbook-frame--2');
+  const cards = [...container.querySelectorAll('.scrapbook-card')];
+  const frames = [...container.querySelectorAll('.scrapbook-frame')];
+
+  expect(cards.map((card) => [...card.classList].find((name) => name.startsWith('scrapbook-paper--'))))
+    .toEqual([
+      'scrapbook-paper--0',
+      'scrapbook-paper--1',
+      'scrapbook-paper--2',
+      'scrapbook-paper--3',
+      'scrapbook-paper--4',
+      'scrapbook-paper--5',
+      'scrapbook-paper--0',
+    ]);
+  expect(frames.map((frame) => [...frame.classList].find((name) => /^scrapbook-frame--[0-5]$/.test(name))))
+    .toEqual([
+      'scrapbook-frame--0',
+      'scrapbook-frame--1',
+      'scrapbook-frame--2',
+      'scrapbook-frame--3',
+      'scrapbook-frame--4',
+      'scrapbook-frame--5',
+      'scrapbook-frame--0',
+    ]);
 });

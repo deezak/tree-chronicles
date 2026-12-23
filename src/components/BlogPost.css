@@ -654,7 +654,7 @@ button{
   height: auto;
   max-width: none;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
   padding: clamp(28px, 5vw, 40px) 15% clamp(18px, 3vw, 24px);
   position: relative;
   text-align: left;
@@ -663,49 +663,69 @@ button{
 }
 
 .scrapbook-grid .scrapbook-paper--0 {
-  aspect-ratio: 2497 / 1679;
-  background-image: url("../assets/images/PaperTear01.png");
+  aspect-ratio: 2497 / 1800;
+  background-image: url("../assets/images/43.jpg");
 }
 
 .scrapbook-grid .scrapbook-paper--1 {
-  aspect-ratio: 1;
-  background-image: url("../assets/images/PaperTear02.png");
-}
-
-.scrapbook-grid .scrapbook-paper--2 {
-  aspect-ratio: 3000 / 1395;
+  aspect-ratio: 2/1.5;
   background-image: url("../assets/images/rectangle-crinkle-paper.png");
 }
 
-.scrapbook-grid .scrapbook-paper--3 {
+.scrapbook-grid .scrapbook-paper--2 {
   aspect-ratio: 532 / 528;
+  background-image: url("../assets/images/PaperTear02.png");
+}
+
+.scrapbook-grid .scrapbook-paper--3 {
+  
+  aspect-ratio: 3000 / 2500;
   background-image: url("../assets/images/PaperTear04.png");
 }
 
 .scrapbook-grid .scrapbook-paper--4 {
-  aspect-ratio: 795 / 332;
+  aspect-ratio: 795 / 400;
   background-image: url("../assets/images/grid-rip.png");
   grid-template-rows: minmax(0, 34%) minmax(0, 1fr);
 }
 
 .scrapbook-grid .scrapbook-paper--5 {
-  aspect-ratio: 1;
-  background-image: url("../assets/images/white-rip-square-attached.png");
+  aspect-ratio: 1.2/1;
+  background-image: url("../assets/images/white-rip-square.png");
 }
 
 .scrapbook-grid .scrapbook-ornament {
-  background-image:
-    url("../assets/images/ornamental-right-corner.png"),
-    url("../assets/images/ornamental-small-card.png");
-  background-position: right center, left bottom;
+  background-image: var(--scrapbook-overlay-image);
+  background-position: center;
   background-repeat: no-repeat;
-  background-size: 54% 92%, 18% 52%;
-  inset: 4%;
-  mix-blend-mode: multiply;
-  opacity: 0.22;
+  background-size: contain;
+  filter: drop-shadow(5px 7px 4px rgba(44, 35, 25, 0.24));
+  height: 27%;
   pointer-events: none;
   position: absolute;
-  z-index: 0;
+  transform-origin: center;
+  width: 43%;
+  z-index: 6;
+}
+
+.scrapbook-grid .scrapbook-ornament[data-slot="0"] {
+  left: -4%;
+  top: -5%;
+  transform: rotate(-8deg) translateZ(8px);
+}
+
+.scrapbook-grid .scrapbook-ornament[data-slot="1"] {
+  bottom: -6%;
+  right: -5%;
+  transform: rotate(7deg) translateZ(10px);
+}
+
+.scrapbook-grid .scrapbook-ornament[data-slot="2"] {
+  height: 22%;
+  right: 8%;
+  top: -3%;
+  transform: rotate(13deg) translateZ(6px);
+  width: 34%;
 }
 
 .scrapbook-photo {

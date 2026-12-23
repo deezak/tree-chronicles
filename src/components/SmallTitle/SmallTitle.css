@@ -45,8 +45,8 @@
 
 .small-tree-title:hover,
 .nav-home-title:focus-visible .small-tree-title{
-    filter: drop-shadow(0 0 3px var(--magic-yellow))
-        drop-shadow(0 0 3px var(--magic-yellow));
+    filter: drop-shadow(0 0 1px var(--magic-yellow))
+        drop-shadow(0 0 1px var(--magic-yellow));
 }
 
 .small-title-wordmark{
