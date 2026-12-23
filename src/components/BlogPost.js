@@ -8,6 +8,8 @@ import overlayOne from '../assets/images/overlay.png';
 import overlayTwo from '../assets/images/overlay2.png';
 import smallOrnament from '../assets/images/ornamental-small-card.png';
 import rightOrnament from '../assets/images/ornamental-right-corner.png';
+import DitherVeil from './ui/DitherVeil';
+import { yellow } from '@mui/material/colors';
 // const FontAwesomeIcon = lazy(() => import('@fortawesome/react-fontawesome'));
 
 const getPaperVariant = (index) => index % 6;
@@ -81,7 +83,19 @@ const BlogPost = ({isMap, blogs, user, id, handleDelete, framed = false}) => {
             <div className="scrapbook-photo">
               <Link to={`/detail/${item.id}`} aria-label={`Read ${item.title}`}>
                 {item.imgUrls?.[0] ? (
-                  <img src={item.imgUrls[0]} alt={item.title || "Travel memory"} />
+                  <DitherVeil
+                    src={item.imgUrls[0]}
+                    fit="cover"
+                    pattern="floyd"
+                    pixelSize={1}
+                    levels={2}
+                    inkColor="#27231d"
+                    paperColor="#c8c8c800"
+                    revealRadius={95}
+                    softness={0.7}
+                    linger={1.5}
+                    className="scrapbook-photo-dither"
+                  />
                 ) : (
                   <span className="scrapbook-photo-placeholder" aria-hidden="true" />
                 )}

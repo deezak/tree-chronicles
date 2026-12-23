@@ -7,6 +7,7 @@ import {
   Routes,
   Route,
   useNavigate,
+  useLocation,
   Navigate,
 } from 'react-router-dom';
 import Home from './pages/Home';
@@ -29,11 +30,27 @@ import Detail from './pages/Detail';
 import BlogDetailLayout from './components/BlogDetailLayout/BlogDetailLayout';
 import { ThemeProvider } from 'react-bootstrap';
 import theme from './theme';
+import { setupScrollMotion } from './scrollMotion';
 function App() {
   const [active, setActive] = useState("home");
   const [user, setUser] = useState(null);
   const [countryCount, setCountryCount] = useState(null);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => setupScrollMotion(), []);
+
+  useEffect(() => {
+    const lenis = window.__treeChroniclesLenis;
+    if (!lenis) return;
+
+    if (location.pathname === '/maps') {
+      lenis.stop();
+    } else {
+      lenis.start();
+      lenis.scrollTo(0, { immediate: true });
+    }
+  }, [location.pathname]);
 
   useEffect(() => {
     auth.onAuthStateChanged((authUser) => {

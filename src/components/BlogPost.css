@@ -655,7 +655,7 @@ button{
   max-width: none;
   min-width: 0;
   overflow: visible;
-  padding: clamp(28px, 5vw, 40px) 15% clamp(18px, 3vw, 24px);
+  padding: clamp(0px, 5vw, 0px) 12% clamp(17px, 3vw, 20px);
   position: relative;
   text-align: left;
   top: auto;
@@ -686,7 +686,6 @@ button{
 .scrapbook-grid .scrapbook-paper--4 {
   aspect-ratio: 795 / 400;
   background-image: url("../assets/images/grid-rip.png");
-  grid-template-rows: minmax(0, 34%) minmax(0, 1fr);
 }
 
 .scrapbook-grid .scrapbook-paper--5 {
@@ -729,12 +728,40 @@ button{
 }
 
 .scrapbook-photo {
-  margin: 0 auto 5px;
+  height: 34%;
+  isolation: isolate;
+  margin: 0;
   min-height: 0;
-  position: relative;
+  overflow: visible;
+  position: absolute;
+  right: 8%;
+  top: 8%;
   transform: rotate(-1deg);
-  width: 90%;
-  z-index: 1;
+  width: 50%;
+  z-index: 2;
+}
+
+.scrapbook-photo::before {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.scrapbook-grid .blog-card-frame:nth-child(3n + 1) .scrapbook-photo::before {
+  background-image: url("../assets/images/PAPER.jpg");
+}
+
+.scrapbook-grid .blog-card-frame:nth-child(3n + 2) .scrapbook-photo::before {
+  background-image: url("../assets/images/PAPER2.jpg");
+}
+
+.scrapbook-grid .blog-card-frame:nth-child(3n) .scrapbook-photo::before {
+  background-image: url("../assets/images/40.jpg");
 }
 
 .scrapbook-card--2 .scrapbook-photo,
@@ -742,38 +769,15 @@ button{
   transform: rotate(1.4deg);
 }
 
-.scrapbook-card--0 .scrapbook-photo::before,
-.scrapbook-card--3 .scrapbook-photo::before {
-  border: 2px solid rgba(135, 37, 53, 0.8);
-  border-radius: 50%;
-  content: "";
-  height: 18px;
-  left: 24%;
-  position: absolute;
-  top: 28%;
-  transform: rotate(-12deg);
-  width: 18px;
-  z-index: 2;
-}
-
-.scrapbook-card--0 .scrapbook-photo::after,
-.scrapbook-card--3 .scrapbook-photo::after {
-  background: rgba(135, 37, 53, 0.75);
-  content: "";
-  height: 1.5px;
-  position: absolute;
-  right: -14%;
-  top: 43%;
-  transform: rotate(24deg);
-  transform-origin: left center;
-  width: 42%;
-  z-index: 2;
-}
-
 .scrapbook-photo > a {
   display: block;
   height: 100%;
   overflow: hidden;
+  width: 100%;
+}
+
+.scrapbook-photo-dither {
+  height: 100%;
   width: 100%;
 }
 
@@ -787,12 +791,14 @@ button{
   width: 100%;
 }
 
-.scrapbook-photo:hover img {
-  filter: sepia(0.12) saturate(0.86);
-  transform: scale(1.035);
-}
-
 .scrapbook-copy {
+  padding-top: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 100%;
   min-height: 0;
   overflow: hidden;
   padding: 2px 7px 0;
@@ -806,7 +812,7 @@ button{
   color: #77694f;
   display: flex;
   font-family: "bugoth", sans-serif;
-  font-size: 0.65rem;
+  font-size: 1.2rem;
   justify-content: space-between;
   letter-spacing: 0.08em;
   /* text-transform: uppercase; */
@@ -882,20 +888,23 @@ button{
 
 .scrapbook-excerpt {
   color: #514b3f;
-  display: -webkit-box;
+  display: block;
+  flex: 0 1 auto;
   font-family: "feelings", serif;
   font-size: 0.82rem;
   line-height: 1.28;
   margin: 0 0 5px;
   min-height: 0;
   overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: auto
 }
 
 .scrapbook-footer {
   /* border-top: 1px dashed rgba(112, 95, 65, 0.35); */
   font-size: 0.62rem;
+  margin-top: auto;
   padding-top: 3px;
 }
 

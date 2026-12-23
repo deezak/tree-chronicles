@@ -383,7 +383,7 @@ transition: all 0.5s ease;
   width: 45px;
   height: 45px;
   object-fit: cover;
-  background: #18ff52;
+  background: var(--magic-yellow);
 }
 
 .cobe-polaroid span {

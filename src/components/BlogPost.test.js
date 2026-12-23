@@ -7,6 +7,10 @@ jest.mock('@fortawesome/react-fontawesome', () => ({
   FontAwesomeIcon: () => null,
 }));
 
+jest.mock('./ui/DitherVeil', () => (props) => (
+  <div className={`dither-veil ${props.className || ''}`} data-src={props.src} />
+));
+
 const blog = {
   id: 'post-1',
   title: 'A trip',
@@ -41,6 +45,13 @@ test('places the scrapbook date in the top-right kicker', () => {
   expect(container.querySelector('.scrapbook-kicker .scrapbook-kicker-date'))
     .toHaveTextContent(blog.timestamp.toDate().toDateString().substring(4));
   expect(container.querySelector('.scrapbook-footer .scrapbook-kicker-date')).not.toBeInTheDocument();
+});
+
+test('renders DitherVeil for scrapbook photos', () => {
+  const { container } = renderBlogPost(true);
+
+  expect(container.querySelector('.scrapbook-photo-dither'))
+  .toHaveAttribute('data-src', blog.imgUrls[0]);
 });
 
 test('rotates paper backgrounds by card position', () => {
