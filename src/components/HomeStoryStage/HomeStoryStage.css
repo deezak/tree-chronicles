@@ -1,0 +1,103 @@
+.home-story-stage {
+  height: 120vh;
+  position: relative;
+  width: 100%;
+  z-index: 2;
+}
+
+.home-story-pin {
+  height: 100vh;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+  width: 100%;
+}
+
+.home-story-destination {
+  background:
+    linear-gradient(rgba(241, 237, 226, .62), rgba(241, 237, 226, .62)),
+    url("../../assets/images/43.jpg") center / cover no-repeat;
+  inset: 0;
+  min-height: 100vh;
+  position: absolute;
+  z-index: 2;
+}
+
+.home-story-stage--map .home-story-destination {
+  background: transparent;
+  mix-blend-mode: darken;
+  inset: 0;
+}
+
+.home-story-stage--map .home-story-destination .cobe-globe-page {
+  background: #17150f;
+  height: 100vh;
+  isolation: isolate;
+  mix-blend-mode: darken;
+}
+
+.home-story-stage--map .home-story-destination .chapter-heading,
+.home-story-stage--map .home-story-destination .cobe-globe-wrap,
+.home-story-stage--map .home-story-destination .cobe-globe,
+.home-story-stage--map .home-story-destination .cobe-globe canvas {
+  mix-blend-mode: darken;
+}
+
+.home-story-stage--map .home-story-destination .cobe-globe-page,
+.home-story-stage--map .home-story-destination .cobe-globe-wrap,
+.home-story-stage--map .home-story-destination .cobe-globe canvas {
+  transform: translateZ(0);
+}
+
+.home-story-stage--map .home-story-content {
+  background:
+    linear-gradient(rgba(241, 237, 226, .62), rgba(241, 237, 226, .62)),
+    url("../../assets/images/43.jpg") center / cover no-repeat;
+}
+
+.blog-transition-outgoing {
+  color: #28251f;
+  mix-blend-mode: darken;
+  font-family: "gothpixel";
+  font-size: clamp(56px, 10vw, 140px);
+  text-align: center;
+  width: 100%;
+}
+
+.home-blog-section {
+  background:
+    linear-gradient(rgba(241, 237, 226, .62), rgba(241, 237, 226, .62)),
+    url("../../assets/images/43.jpg") center / cover no-repeat;
+}
+
+.home-story-paper-surface {
+  height: 100%;
+  width: 100%;
+}
+
+.home-story-content {
+  align-items: center;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 80ms linear;
+}
+
+@media (max-width: 767px) {
+  .home-story-stage {
+    height: 120vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-story-stage {
+      height: 100vh;
+  }
+  .home-story-destination {
+    clip-path: none;
+  }
+}

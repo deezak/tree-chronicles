@@ -117,7 +117,7 @@ $yellow:#f5bc04;
 	.blog-input-container{
 		width:100%;
 		font-size: 14px;
-		font-family: 'feelings';
+		font-family: 'thuluth';
 	}
 	.blog.container-fluid{
 		width: 100vw;
@@ -136,7 +136,7 @@ $yellow:#f5bc04;
 		padding-bottom: 30px;
 		padding-top: 30px;
 		width: 75vw;
-		font-family: 'feelings';
+		font-family: thuluth;
 		color:var(--off-white);
 		background:var(--dark-complement);
 	}
@@ -434,7 +434,7 @@ $yellow:#f5bc04;
 	line-height: 1.6em;
 	text-align: justify;
 	white-space: pre-line;
-	font-family: 'feelings';
+	font-family: 'thuluth';
   }
   .p-text-start::first-letter{
 	font-family: 'gothpixel';
@@ -466,7 +466,7 @@ $yellow:#f5bc04;
 	.blog-input-container{
 		width:100%;
 		font-size: 16px;
-		font-family: 'feelings';
+		font-family: 'thuluth';
 	}
 	.blog.container-fluid{
 		width: 85vw;
@@ -485,7 +485,7 @@ $yellow:#f5bc04;
 		padding-bottom: 30px;
 		padding-top: 30px;
 		width: 50vw;
-		font-family: 'feelings';
+		font-family: 'thuluth';
 		color:var(--grey-accent);
 		background:var(--dark-complement);
 	}
@@ -608,7 +608,7 @@ $yellow:#f5bc04;
 		.blog-input-container{
 			width:100%;
 			font-size: 16px;
-			font-family: 'feelings';
+			font-family: 'thuluth';
 		}
 		.blog.container-fluid{
 			width: 60vw;
@@ -627,7 +627,7 @@ $yellow:#f5bc04;
 			padding-bottom: 30px;
 			padding-top: 30px;
 			width: 30vw;
-			font-family: 'feelings';
+			font-family: 'thuluth';
 			color:var(--grey-accent);
 			background:var(--dark-complement);
 		}
@@ -736,9 +736,9 @@ $yellow:#f5bc04;
 	// width:37vw;
 }
 .placecounter-label{
-	font-family: "bugoth";
+	font-family: "thuluth";
 	// font-weight: 400;
-	color:var(--grey-accent);
+	color: var(--off-white);
 }
 .placecounter-number{
 	font-family: "gothpixel";
@@ -791,7 +791,7 @@ $yellow:#f5bc04;
 
 .standardLayout{
     // height: 100vh;
-	width: 100%;
+	width: 100vw;
     display: flex;
     flex-direction: column;
 	align-items: center;
@@ -930,7 +930,7 @@ main {
     font-size: 17px;
 	color: #222!important;
 	font-weight: 800;
-    font-family: "feelings";
+    font-family: "thuluth";
     text-decoration: none;
 	display: block;
 	height: 63px;
@@ -1560,7 +1560,7 @@ main {
 	background-color: rgba(0, 0, 0, 0);
 	color: #f0f0f0;
 	// text-transform: uppercase;
-	font-family: 'feelings';
+	font-family: 'thuluth';
 	font-weight: 200;
 	width: 2.5em;
 	height: 2.5em;

@@ -87,10 +87,10 @@ const BlogPost = ({isMap, blogs, user, id, handleDelete, framed = false}) => {
                     src={item.imgUrls[0]}
                     fit="cover"
                     pattern="floyd"
-                    pixelSize={1}
+                    pixelSize={0.7}
                     levels={2}
                     inkColor="#27231d"
-                    paperColor="#c8c8c800"
+                    paperColor="#F8F8F8"
                     revealRadius={95}
                     softness={0.7}
                     linger={1.5}
@@ -110,17 +110,21 @@ const BlogPost = ({isMap, blogs, user, id, handleDelete, framed = false}) => {
                     ? item.timestamp.toDate().toDateString().substring(4)
                     : ""}
                 </span>
-                 {item.category && <span>{item.category}</span>}
+                 {/* {item.category && <span>{item.category}</span>} */}
               </p>
               <Link className="scrapbook-title-link" to={`/detail/${item.id}`}>
                 <h3>{item.title}</h3>
               </Link>
-              <p className="scrapbook-location">
-                {[item.city, typeof item.country === "string" ? item.country : item.country?.name]
-                  .filter(Boolean)
-                  .join(" / ")}
+              <p className = "scrapbook-info">
+                <p className="scrapbook-location">
+                  {[item.city, typeof item.country === "string" ? item.country : item.country?.name]
+                    .filter(Boolean)
+                    .join(" / ")}
+                </p>
+                {item.category && <span>{item.category}</span>}
               </p>
-              <p className="scrapbook-excerpt">{item.description}</p>
+              
+              {/* <p className="scrapbook-excerpt">{item.description}</p> */}
               <div className="scrapbook-footer">
                 <Link to={`/detail/${item.id}`} className="scrapbook-read-link">
                   Read Article <span aria-hidden="true">-&gt;</span>

@@ -32,10 +32,10 @@
     bottom: 0; */
     width: 100%;
     height: 10vh;
-    font-family: 'feelings';
+    font-family: 'thuluth';
     /* background-color: #EAFF82; */
     /* opacity: 15%; */
-    color: var(--grey-accent);
+    color: var(--magic-yellow);
     text-align: center;
     display: flex;
     align-items: center;

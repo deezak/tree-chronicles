@@ -421,9 +421,39 @@ const DitherVeil = ({
     const container = containerRef.current;
     if (!container) return undefined;
 
+    const probe = document.createElement('canvas');
+    const probeContext =
+      probe.getContext('webgl2') ||
+      probe.getContext('webgl');
+    if (!probeContext) {
+      container.style.backgroundImage = `url("${src}")`;
+      container.style.backgroundPosition = 'center';
+      container.style.backgroundSize = fit;
+      container.style.backgroundRepeat = 'no-repeat';
+      return undefined;
+    }
+    probeContext.getExtension('WEBGL_lose_context')?.loseContext();
+
+    let renderer;
+    try {
+      renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio || 1, 2), alpha: false, antialias: false });
+    } catch (error) {
+      console.warn('DitherVeil WebGL renderer unavailable; using image fallback.', error);
+      container.style.backgroundImage = `url("${src}")`;
+      container.style.backgroundPosition = 'center';
+      container.style.backgroundSize = fit;
+      container.style.backgroundRepeat = 'no-repeat';
+      return undefined;
+    }
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio || 1, 2), alpha: false, antialias: false });
     const gl = renderer.gl;
+    if (!gl) {
+      container.style.backgroundImage = `url("${src}")`;
+      container.style.backgroundPosition = 'center';
+      container.style.backgroundSize = fit;
+      container.style.backgroundRepeat = 'no-repeat';
+      return undefined;
+    }
     const canvas = gl.canvas;
     canvas.style.display = 'block';
     canvas.style.width = '100%';
@@ -815,7 +845,7 @@ const DitherVeil = ({
       gl.getExtension('WEBGL_lose_context')?.loseContext();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };
-  }, [src]);
+  }, [src, fit]);
 
   return <div ref={containerRef} className={`dither-veil ${className}`.trim()} style={style} />;
 };

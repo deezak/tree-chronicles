@@ -150,7 +150,7 @@ transition: all 0.5s ease;
 }
 
 .cobe-globe {
-  width: 100%;
+  width: 44%;
   aspect-ratio: 1 / 1;
 }
 
@@ -291,7 +291,7 @@ transition: all 0.5s ease;
 }
 
 .map-article-hero-copy p {
-  font-family: "feelings", sans-serif;
+  font-family: "thuluth", sans-serif;
   font-size: 0.9rem;
   letter-spacing: 0.12em;
   margin-bottom: 0.6rem;
@@ -299,7 +299,7 @@ transition: all 0.5s ease;
 }
 
 .map-article-hero-copy h2 {
-  font-family: "feelings", serif;
+  font-family: "thuluth", serif;
   font-size: clamp(2rem, 4vw, 3.8rem);
   font-weight: 400;
   line-height: 1.05;
@@ -320,7 +320,7 @@ transition: all 0.5s ease;
 }
 
 .map-article-description {
-  font-family: "feelings", sans-serif;
+  font-family: "thuluth", sans-serif;
   font-size: 1.1rem;
   line-height: 1.7;
   white-space: pre-line;
@@ -339,7 +339,7 @@ transition: all 0.5s ease;
   background: rgba(80, 68, 46, 0.12);
   border-radius: 2px;
   color: #5d4d37;
-  font-family: "feelings", serif;
+  font-family: "thuluth", serif;
   padding: 0.35rem 0.65rem;
 }
 

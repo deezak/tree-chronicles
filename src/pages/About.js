@@ -26,8 +26,8 @@ const About = () => {
     <div className="ticket dark">
 
       <div className="ticket-head" style={{backgroundImage: `url("./meme.jpg")`}}>
-        <img src="./frame.png" alt="frame"/> 
-        <div className="layer"></div>
+        {/* <img src="./frame.png" alt="frame"/>  */}
+        {/* <div className="layer"></div> */}
         {/* <div className="from-to">
           <div className='from-location'>JAX</div> 
           <FontAwesomeIcon icon="fa-solid fa-plane" /> 

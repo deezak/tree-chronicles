@@ -48,7 +48,7 @@ function App() {
       lenis.stop();
     } else {
       lenis.start();
-      lenis.scrollTo(0, { immediate: true });
+      if (location.pathname !== '/' || !window.location.hash) lenis.scrollTo(0, { immediate: true });
     }
   }, [location.pathname]);
 

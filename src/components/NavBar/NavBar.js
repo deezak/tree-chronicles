@@ -40,7 +40,10 @@ const NavBar = ({setActive, user, handleLogout, isDetail}) => {
     setPlaceholder(' ');
   };
   
-  
+  if (location.pathname === '/') {
+    return null;
+  }
+
   return (
     <>
       {(isMobile || isDetail ) && <div className="std-nav-bar-wrapper">

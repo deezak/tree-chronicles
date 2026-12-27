@@ -36,7 +36,7 @@
   
     .disclaimer {
       color: var(--grey-accent);
-      font-family: "feelings";
+      font-family: thuluth;
       font-size: 16px;
       font-weight:300;
       font-style: italic;
@@ -107,7 +107,7 @@
     }
     .ticket.dark {
       /* background-color: var(--dark-complement); */
-      background-image: url("../assets/images/rectangle-crinkle-paper.png");
+      background-image: url("../assets/images/grid-rip.png");
       background-size: cover;
       color: white;
       box-shadow: 0px 0px 25px #ffffff0f;
@@ -154,7 +154,7 @@
   
     .disclaimer {
       color: var(--grey-accent);
-      font-family: "feelings";
+      font-family: thuluth;
       font-size: 16px;
       font-weight:300;
       font-style: italic;
@@ -226,7 +226,7 @@
     }
     .ticket.dark {
       /* background-color: var(--dark-complement); */
-      background-image: url("../assets/images/rectangle-crinkle-paper.png");
+      background-image: url("../assets/images/grid-rip.png");
       background-size: cover;
       color: white;
       box-shadow: 0px 0px 25px #ffffff0f;
@@ -270,7 +270,7 @@
   
     .disclaimer {
       color: var(--grey-accent);
-      font-family: "feelings";
+      font-family: "thuluth";
       font-size: 16px;
       font-weight:300;
       font-style: italic;
@@ -346,7 +346,7 @@
     }
     .ticket.dark {
       /* background-color: var(--dark-complement); */
-      background-image: url("../assets/images/rectangle-crinkle-paper.png");
+      background-image: url("../assets/images/grid-rip.png");
       color: white;
       background-size: contain;
       box-shadow: 0px 0px 25px #ffffff0f;
@@ -392,7 +392,7 @@
 
   }
   .ticket.dark {
-    background-image: url("../assets/images/rectangle-crinkle-paper.png");
+    background-image: url("../assets/images/grid-rip.png");
     color: white;
     box-shadow: 0px 0px 25px #ffffff0f;
     background-size: cover;
@@ -534,7 +534,7 @@
 
   .disclaimer {
     color: var(--grey-accent);
-    font-family: "feelings";
+    font-family: "thuluth";
     font-size: 1em;
     font-weight: 200;
     text-align: center;
@@ -543,7 +543,7 @@
     padding: 15px 25px;
     text-transform: none;
   }
-  .layer {
+  /* .layer {
     -webkit-transition: all 0.2s ease;
     -moz-transition: all 0.2s ease;
     -ms-transition: all 0.2s ease;
@@ -556,7 +556,7 @@
     top: 0;
     width: 100%;
     z-index: 1;
-  }
+  } */
   p,
   h1,
   h2,

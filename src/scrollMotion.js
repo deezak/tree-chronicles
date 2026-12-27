@@ -1,6 +1,6 @@
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-const EXCLUDED_ROOTS = 'nav, footer, form, .cobe-globe-page, .map-article-panel';
+const EXCLUDED_ROOTS = 'nav, footer, form, .cobe-globe-page, .map-article-panel, .home-page';
 
 export const setupScrollMotion = () => {
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {

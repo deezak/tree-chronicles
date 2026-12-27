@@ -61,7 +61,7 @@
 .scrapbook-page-header > span {
   color: #6f614a;
   display: inline-block;
-  font-family: "feelings", serif;
+  font-family: "thuluth", serif;
   font-size: clamp(0.95rem, 1.5vw, 1.2rem);
   margin-top: 0.55rem;
   transform: rotate(-1deg);
