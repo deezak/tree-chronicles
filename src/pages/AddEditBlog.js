@@ -14,7 +14,6 @@ import {
 } from "firebase/firestore";
 import { toast } from "react-toastify";
 import { TagsInput } from "react-tag-input-component";
-import { countryList } from '../assets/countryList';
 import  countryData  from '../assets/mapJson/countries.json';
 import  cityData  from '../assets/mapJson/cities.json';
 
