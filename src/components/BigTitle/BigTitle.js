@@ -22,29 +22,9 @@ const BigTitle = () => {
     </div>
   );
 
-  const renderPixelTitle2 = (text) => (
-    <div className="little-title-pixel-art" onMouseEnter={replayAnimation}>
-      <AsciiArt
-        key={`small-${replayKey}`}
-        text={text}
-        mode="pixel"
-        animation="scramble"
-        columns={60}
-        fontSize={30}
-        loop={false}
-        textAlign="left"
-        ariaLabel={`The ${text.replace(/\s+/g, ' ')}`}
-      />
-    </div>
-  );
-
   return (
     <div className="big-title">
       <div className="tree-chronicles">
-        {/* <div className="the">
-          {renderPixelTitle2('The')}
-        </div> */}
-        
         {renderPixelTitle('The Tree Chronicles')}
       </div>
     </div>
