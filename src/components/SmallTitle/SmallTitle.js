@@ -18,8 +18,8 @@ const SmallTitle = () => {
             text="The Tree Chronicles"
             mode="pixel"
             animation={isHovered ? 'scramble' : 'none'}
-            columns={130}
-            fontSize={20}
+            columns={200}
+            fontSize={27}
             ariaLabel="The Tree Chronicles"
           />
         </div>

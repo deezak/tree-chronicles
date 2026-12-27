@@ -1,8 +1,8 @@
 .blogs-page {
-  background-color: #e8dfc9;
+  /* background-color: #e8dfc9; */
   background-image:
-    linear-gradient(rgba(242, 235, 218, 0.74), rgba(242, 235, 218, 0.74)),
-    url("../assets/images/43.jpg");
+    /* linear-gradient(rgba(242, 235, 218, 0.5), rgba(242, 235, 218, 0.5)), */
+    url("../assets/images/32.jpg");
   background-position: center;
   background-size: cover;
   min-height: calc(100vh - 90px);
@@ -11,7 +11,7 @@
 
 .scrapbook-page-header {
   color: #363126;
-  margin: 0 auto clamp(28px, 5vw, 58px);
+  margin: 0 auto clamp(28px, 5vw, 30px);
   max-width: 1200px;
   position: relative;
   text-align: center;
@@ -61,7 +61,7 @@
 .scrapbook-page-header > span {
   color: #6f614a;
   display: inline-block;
-  font-family: "feelings", serif;
+  font-family: "thuluth", serif;
   font-size: clamp(0.95rem, 1.5vw, 1.2rem);
   margin-top: 0.55rem;
   transform: rotate(-1deg);

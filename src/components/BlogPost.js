@@ -4,17 +4,38 @@ import { Link } from 'react-router-dom';
 // import { excerpt } from '../utility';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import './BlogPost.css';
+import overlayOne from '../assets/images/overlay.png';
+import overlayTwo from '../assets/images/overlay2.png';
+import smallOrnament from '../assets/images/ornamental-small-card.png';
+import rightOrnament from '../assets/images/ornamental-right-corner.png';
+import DitherVeil from './ui/DitherVeil';
 // const FontAwesomeIcon = lazy(() => import('@fortawesome/react-fontawesome'));
 
-const getPaperVariant = (id) => {
-  const blogId = String(id || '');
-  let hash = 0;
+const getPaperVariant = (index) => index % 6;
+const overlayOptions = [overlayOne, overlayTwo, smallOrnament, rightOrnament];
 
-  for (let index = 0; index < blogId.length; index += 1) {
-    hash = (hash * 31 + blogId.charCodeAt(index)) >>> 0;
+const getCardOverlays = (item, index) => {
+  const seedSource = `${item?.id || ""}-${index}`;
+  let seed = 0;
+  for (let position = 0; position < seedSource.length; position += 1) {
+    seed = ((seed * 31) + seedSource.charCodeAt(position)) >>> 0;
   }
 
-  return hash % 6;
+  const shuffled = [...overlayOptions];
+  for (let position = shuffled.length - 1; position > 0; position -= 1) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const swapPosition = seed % (position + 1);
+    [shuffled[position], shuffled[swapPosition]] = [shuffled[swapPosition], shuffled[position]];
+  }
+
+  const stampCount = 2 + (seed % 2);
+  return shuffled.slice(0, stampCount).map((overlay) => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return {
+      src: overlay,
+      multiply: seed % 2 === 0
+    };
+  });
 };
 
 const BlogPost = ({isMap, blogs, user, id, handleDelete, framed = false}) => {
@@ -24,9 +45,22 @@ const BlogPost = ({isMap, blogs, user, id, handleDelete, framed = false}) => {
   return (
     <div className={`${isMap ? 'blog-heading-map' : 'blog-heading-reg'}${framed ? ' scrapbook-grid' : ''}`}>
       {blogs?.map((item, index) => {
-        const paperVariant = getPaperVariant(item.id);
+        const paperVariant = getPaperVariant(index);
+        const cardOverlays = getCardOverlays(item, index);
         const scrapbookCard = (
           <article className={`blog-card scrapbook-card scrapbook-card--${index % 5} scrapbook-paper--${paperVariant}`}>
+            {cardOverlays.map((overlay, overlayIndex) => (
+              <span
+                key={overlay.src}
+                className="scrapbook-ornament"
+                data-slot={overlayIndex}
+                style={{
+                  "--scrapbook-overlay-image": `url(${overlay.src})`,
+                  mixBlendMode: overlay.multiply ? "multiply" : "normal"
+                }}
+                aria-hidden="true"
+              />
+            ))}
             {user?.uid && userId === user.uid && (
               <div className="scrapbook-actions" aria-label="Post actions">
                 <Link
@@ -45,11 +79,22 @@ const BlogPost = ({isMap, blogs, user, id, handleDelete, framed = false}) => {
                 </button>
               </div>
             )}
-            <span className="scrapbook-ornament" aria-hidden="true" />
             <div className="scrapbook-photo">
               <Link to={`/detail/${item.id}`} aria-label={`Read ${item.title}`}>
                 {item.imgUrls?.[0] ? (
-                  <img src={item.imgUrls[0]} alt={item.title || "Travel memory"} />
+                  <DitherVeil
+                    src={item.imgUrls[0]}
+                    fit="cover"
+                    pattern="floyd"
+                    pixelSize={0.7}
+                    levels={2}
+                    inkColor="#27231d"
+                    paperColor="#F8F8F8"
+                    revealRadius={95}
+                    softness={0.7}
+                    linger={1.5}
+                    className="scrapbook-photo-dither"
+                  />
                 ) : (
                   <span className="scrapbook-photo-placeholder" aria-hidden="true" />
                 )}
@@ -64,17 +109,21 @@ const BlogPost = ({isMap, blogs, user, id, handleDelete, framed = false}) => {
                     ? item.timestamp.toDate().toDateString().substring(4)
                     : ""}
                 </span>
-                 {item.category && <span>{item.category}</span>}
+                 {/* {item.category && <span>{item.category}</span>} */}
               </p>
               <Link className="scrapbook-title-link" to={`/detail/${item.id}`}>
                 <h3>{item.title}</h3>
               </Link>
-              <p className="scrapbook-location">
-                {[item.city, typeof item.country === "string" ? item.country : item.country?.name]
-                  .filter(Boolean)
-                  .join(" / ")}
+              <p className = "scrapbook-info">
+                <p className="scrapbook-location">
+                  {[item.city, typeof item.country === "string" ? item.country : item.country?.name]
+                    .filter(Boolean)
+                    .join(" / ")}
+                </p>
+                {item.category && <span>{item.category}</span>}
               </p>
-              <p className="scrapbook-excerpt">{item.description}</p>
+              
+              {/* <p className="scrapbook-excerpt">{item.description}</p> */}
               <div className="scrapbook-footer">
                 <Link to={`/detail/${item.id}`} className="scrapbook-read-link">
                   Read Article <span aria-hidden="true">-&gt;</span>

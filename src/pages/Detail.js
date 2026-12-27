@@ -84,7 +84,7 @@ return (
             <div className='blog-title'>
                 <div className='middle-part'>
                     <h2>{blog?.title}</h2>
-                    <span style={{ color: 'rgba(255,255,255,1)', fontFamily:"'feelings'", fontWeight:"400"}}>                        
+                    <span style={{ color: 'rgba(255,255,255,1)', fontFamily:"'thuluth'", fontWeight:"400"}}>                        
                         {blog?.city ?(
                             <>
                                 {blog.city.toUpperCase() +", " + countryLabel.toUpperCase()}
@@ -109,7 +109,7 @@ return (
                     </div>
                     <div className='col-md-3 right-column' style={{ height: '100%', display: "flex",flexDirection: "column", justifyContent: "center", alignItems: "center", alignContent: "space-around" }}>
                         <h5 style={{ marginTop: '8px', marginBottom: '15px', fontSize: '20px', fontWeight: '500', color: 'rgb(94, 94, 94)', fontFamily:"bugoth" }}>Tags</h5>
-                        <ul style={{ listStyle: 'none', padding: 0 , display:"flex", flexWrap:"wrap", justifyContent:"center", fontFamily:"feelings", fontWeight:"400"}}>
+                        <ul style={{ listStyle: 'none', padding: 0 , display:"flex", flexWrap:"wrap", justifyContent:"center", fontFamily:"thuluth", fontWeight:"400"}}>
                             {blog?.tags.map((tag, index) => (
                                 <li key={index} style={{ marginBottom: '0.5rem', fontSize: '1rem', backgroundColor: '#f2f2f2', borderRadius: '0.25rem', padding: '0.25rem 0.5rem', display: 'inline-block', marginRight: '0.5rem', color: '#666' }}>{tag}</li>
                             ))}

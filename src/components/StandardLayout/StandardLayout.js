@@ -10,7 +10,7 @@ const StandardLayout =({active, setActive, user, handleLogout}) =>{
     // const [active, setActive, user] = useState("home");
     return(
         <>
-        <div className = "standardLayout">
+        <div className = "standardLayout home-layout">
             {/* <div className='rectangle-border'> */}
                 <NavBar setActive ={setActive} 
                     active={active} 
