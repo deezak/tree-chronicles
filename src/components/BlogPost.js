@@ -9,7 +9,6 @@ import overlayTwo from '../assets/images/overlay2.png';
 import smallOrnament from '../assets/images/ornamental-small-card.png';
 import rightOrnament from '../assets/images/ornamental-right-corner.png';
 import DitherVeil from './ui/DitherVeil';
-import { yellow } from '@mui/material/colors';
 // const FontAwesomeIcon = lazy(() => import('@fortawesome/react-fontawesome'));
 
 const getPaperVariant = (index) => index % 6;
