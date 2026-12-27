@@ -1,5 +1,5 @@
-import React, {useState, useRef} from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import './NavBar.css';
 // import { useState } from "react";
 // import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -10,37 +10,16 @@ import LockIcon from '../ui/LockIcon';
 
 const NavBar = ({setActive, user, handleLogout, isDetail}) => {
   const location = useLocation();
-  const resetButtonRef = useRef(null);
   // const [active, setActive] = useState("home");
   const { width } = useWindowSize();
   const isMobile = width < 768;
   const isTablet = width >= 768 && width < 1280;
   const isDesktop = width >= 1280;
   // console.log("NAV WIDTH: " + width);
-  const [placeholder, setPlaceholder] = useState(" ");
-
-  const [searchQuery, setSearchQuery] = useState(""); // State for search input
   const userId = user?.uid;
-  const navigate = useNavigate(); // React Router's navigation hook
   // console.log("userId", userId);
   // console.log("name", user?.displayName);
 
-  // Handle the form submission
-  const handleSearchSubmit = (e) => {
-  e.preventDefault(); // Prevents default form behavior
-  if (searchQuery.trim()) {
-    navigate(`/search?query=${encodeURIComponent(searchQuery)}`); // Redirects to the search page with the query
-  }
-};
-
-  const handleFocus = () => {
-    setPlaceholder("search categories, cities, tags..." );
-  };
-
-  const handleBlur = () => {
-    setPlaceholder(' ');
-  };
-  
   if (location.pathname === '/') {
     return null;
   }
@@ -65,16 +44,6 @@ const NavBar = ({setActive, user, handleLogout, isDetail}) => {
           
         </nav>
         <ul className="list-right" style={{paddingLeft:"0rem"}}>
-            {/* <form className="search-box" onSubmit={handleSearchSubmit}> */}
-              {/* <input type="text" placeholder=" "
-                value={searchQuery} // Bind input to state
-                onChange={(e) => setSearchQuery(e.target.value)} // Update state on input change
-              />
-              <button type="reset" ref={resetButtonRef} onClick={() => {
-                                        setSearchQuery('');
-                                        resetButtonRef.current.blur();
-                                        }}></button>
-            </form> */}
           {isMobile && location.pathname === '/login' && !userId && loginLink}
           </ul>         
     </div>}
@@ -85,18 +54,6 @@ const NavBar = ({setActive, user, handleLogout, isDetail}) => {
           
         </nav>
         <ul className="list-right">
-             {/* <form className="search-box" onSubmit={handleSearchSubmit}>
-              <input type="text" placeholder={placeholder}
-                onFocus={handleFocus}
-                onBlur={handleBlur}
-                value={searchQuery} // Bind input to state
-                onChange={(e) => setSearchQuery(e.target.value)} // Update state on input change
-              />
-              <button type="reset" ref={resetButtonRef} onClick={() => {
-                                        setSearchQuery('');
-                                        resetButtonRef.current.blur();
-                                        }}></button>
-            </form> */}
             {userId ?(
               <>
                 <Link className="nav-item nav-link log-out" style={{textDecoration: "none"}} onClick={handleLogout} >
@@ -149,18 +106,6 @@ const NavBar = ({setActive, user, handleLogout, isDetail}) => {
           {/* <div className='list-middle'></div> */}
           <ul className="list-right">
             {/* <li style ={{marginTop:"0px", marginRight: "0px", fontSize:"24px", color:"var(--grey-accent)"}} onClick={() => setActive("search")}><Link to="/search" className='font-icon' style={{transition:"0.5s"}}><FontAwesomeIcon icon="fa-solid fa-magnifying-glass" /></Link></li> */}
-            {/* <form className="search-box" onSubmit={handleSearchSubmit}>
-              <input type="text" id="search"  placeholder={placeholder}
-                onFocus={handleFocus}
-                onBlur={handleBlur}
-                value={searchQuery} // Bind input to state
-                onChange={(e) => setSearchQuery(e.target.value)} // Update state on input change
-              />
-              <button type="reset" ref={resetButtonRef} onClick={() => {
-                                        setSearchQuery('');
-                                        resetButtonRef.current.blur();
-                                        }}></button>
-            </form> */}
             {userId ?(
               <>
                 {/* <li className="nav-item nav-link log-out" onClick={handleLogout} style ={{padding: "14px 20px"}}>Logout</li> */}
