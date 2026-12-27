@@ -845,7 +845,7 @@ button{
   align-items: center;
   border: 1px solid rgba(146, 47, 59, 0.72);
   border-radius: 50%;
-  color: #922f3b;
+  color: var(--scrapbook-accent);
   display: inline-flex;
   font-family: thuluth, serif;
   font-size: 1rem;
@@ -857,7 +857,7 @@ button{
 }
 
 .scrapbook-info {
-  color: #922f3b;
+  color: var(--scrapbook-accent);
   font-family: thuluth, serif;
   font-size: 1rem;
   min-height: 0;

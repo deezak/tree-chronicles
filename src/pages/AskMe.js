@@ -14,14 +14,15 @@ const AskMe = ({ setActive }) => {
   const [question, setQuestion] = useState('');
   const [loading, setLoading] = useState(false);
   const [greetingDone, setGreetingDone] = useState(false);
-  const messagesEndRef = useRef(null);
+  const messagesRef = useRef(null);
 
   useEffect(() => {
     setActive('ask-me');
   }, [setActive]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView?.({ behavior: 'smooth' });
+    const container = messagesRef.current;
+    if (container) container.scrollTop = container.scrollHeight;
   }, [messages, loading, greetingDone]);
 
   const handleSubmit = async (event) => {
@@ -77,7 +78,7 @@ const AskMe = ({ setActive }) => {
       { className: 'ask-me-chat', 'aria-label': 'DinaGPT travel chat' },
       React.createElement(
         'div',
-        { className: 'ask-me-messages', 'aria-live': 'polite' },
+        { className: 'ask-me-messages', 'aria-live': 'polite', ref: messagesRef },
         React.createElement(
           'article',
           { className: 'ask-me-message assistant' },
@@ -131,8 +132,7 @@ const AskMe = ({ setActive }) => {
             'p',
             { className: 'ask-me-loading', role: 'status' },
             'Looking through the travel stories…'
-          ),
-        React.createElement('div', { ref: messagesEndRef })
+          )
       ),
       React.createElement(
         'form',

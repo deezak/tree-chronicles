@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import useWindowSize from '../../components/useWindowSize';
 import CountUp from './CountUp'
 
@@ -8,14 +8,37 @@ const PlaceCounter = ({ countryCount, cityCount, loading  }) => {
   const isMobile = width < 768;
   const isTablet = width >= 768 && width < 1280;
   const isDesktop = width >= 1280;
+  const counterRef = useRef(null);
+  const armedRef = useRef(true);
+  const [visible, setVisible] = useState(false);
+  const [viewCount, setViewCount] = useState(0);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting || entry.intersectionRatio === 0) {
+          armedRef.current = true;
+          setVisible(false);
+        } else if (entry.intersectionRatio >= 1 && armedRef.current) {
+          armedRef.current = false;
+          setViewCount(count => count + 1);
+          setVisible(true);
+        }
+      });
+    }, { threshold: [0, 1] });
+    observer.observe(counterRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="place" aria-busy={loading}>
+    <div ref={counterRef} className="place" aria-busy={loading}>
       <div className= "flex-across-counter">
         <div className="counter-unit">
         {isDesktop && <h1 className='placecounter-label'>Countries Visited:</h1>}
         {(isMobile || isTablet) && <h1 className='placecounter-label'>Countries<br/>Visited:</h1>} 
           {/* <p className='placecounter-number'>{loading ? '—' : countryCount}</p> */}
           <CountUp
+            key={`countries-${viewCount}`}
             from={0}
             to={countryCount}
             mode="count"
@@ -27,8 +50,8 @@ const PlaceCounter = ({ countryCount, cityCount, loading  }) => {
             direction="up"
             duration={1}
             delay={0}
-            trigger="view"
-            replayOnHover
+            trigger="load"
+            startWhen={visible && !loading}
             className="count-up-text placecounter-number"
             style={{"fontSize":"4rem","fontWeight":400}}
           />
@@ -38,6 +61,7 @@ const PlaceCounter = ({ countryCount, cityCount, loading  }) => {
         {isDesktop && <h1 className='placecounter-label'>Cities Visited:</h1>}
         {(isMobile || isTablet) && <h1 className='placecounter-label'>Cities<br/>Visited:</h1>} 
           <CountUp
+            key={`cities-${viewCount}`}
             from={0}
             to={cityCount}
             mode="count"
@@ -49,8 +73,8 @@ const PlaceCounter = ({ countryCount, cityCount, loading  }) => {
             direction="up"
             duration={1}
             delay={0}
-            trigger="view"
-            replayOnHover
+            trigger="load"
+            startWhen={visible && !loading}
             className="count-up-text placecounter-number"
             style={{"fontSize":"4rem","fontWeight":400}}
           />
@@ -62,6 +86,7 @@ const PlaceCounter = ({ countryCount, cityCount, loading  }) => {
         {isDesktop && <h1 className='placecounter-label'>Days on the Road:</h1>}
         {(isMobile || isTablet) && <h1 className='placecounter-label'>Days on<br/>the Road:</h1>} 
             <CountUp
+              key={`days-${viewCount}`}
               from={0}
               to={453}
               mode="count"
@@ -73,8 +98,8 @@ const PlaceCounter = ({ countryCount, cityCount, loading  }) => {
               direction="up"
               duration={1}
               delay={0}
-              trigger="view"
-              replayOnHover
+              trigger="load"
+              startWhen={visible && !loading}
               className="count-up-text placecounter-number"
               style={{"fontSize":"4rem","fontWeight":400}}
             />

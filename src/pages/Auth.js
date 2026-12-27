@@ -79,7 +79,7 @@ const handleAuth = async(e) => {
     
 
   return (
-    <div className='login container-fluid mb-4'>
+    <div className='login container-fluid'>
         <div className="">
             <div className = "col-12 text-center" style={{fontFamily: 'bugoth', fontSize:"2em"}}>
                 {!signUp ? "Sign In" : "Sign Up"}
