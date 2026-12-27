@@ -42,13 +42,14 @@ function App() {
 
   useEffect(() => {
     const lenis = window.__treeChroniclesLenis;
-    if (!lenis) return;
-
     if (location.pathname === '/maps') {
-      lenis.stop();
+      if (lenis) lenis.stop();
     } else {
-      lenis.start();
-      if (location.pathname !== '/' || !window.location.hash) lenis.scrollTo(0, { immediate: true });
+      if (lenis) lenis.start();
+      if (location.pathname !== '/' || !window.location.hash) {
+        if (lenis) lenis.scrollTo(0, { immediate: true });
+        else window.scrollTo(0, 0);
+      }
     }
   }, [location.pathname]);
 

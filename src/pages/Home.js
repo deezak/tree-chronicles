@@ -1,13 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './Home.css';
 import { collection, getDocs, orderBy, query } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { auth, db } from '../firebase';
 import PlaceCounter from '../components/PlaceCounter/PlaceCounter';
 import BigTitle from '../components/BigTitle/BigTitle';
 import BlogPost from '../components/BlogPost';
 import PaperTransition from '../components/PaperTransition/PaperTransition';
+import LockIcon from '../components/ui/LockIcon';
 import Maps from './Maps';
 import About from './About';
 import AskMe from './AskMe';
@@ -17,7 +18,7 @@ import { isHomeBackgroundLight } from '../homeMotion';
 const noopSetActive = () => {};
 const darkBackground = [23, 21, 15];
 
-const Home = () => {
+const Home = ({ setActive }) => {
   const navigate = useNavigate();
   const [uniqueCountryCount, setUniqueCountryCount] = useState(0);
   const [uniqueCityCount, setUniqueCityCount] = useState(0);
@@ -26,10 +27,19 @@ const Home = () => {
   const [navShifted, setNavShifted] = useState(false);
   const [tocLight, setTocLight] = useState(false);
   const [titleLight, setTitleLight] = useState(false);
+  const [authLight, setAuthLight] = useState(false);
   const tocRef = useRef(null);
   const titleRef = useRef(null);
+  const authRef = useRef(null);
   const [user, setUser] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('home-scrollbar');
+    root.classList.toggle('home-scrollbar-light', tocLight);
+    return () => root.classList.remove('home-scrollbar', 'home-scrollbar-light');
+  }, [tocLight]);
 
   useEffect(() => auth.onAuthStateChanged(setUser), []);
 
@@ -86,11 +96,13 @@ const Home = () => {
         const map = document.getElementById('map');
         const toc = tocRef.current;
         const title = titleRef.current;
+        const authButton = authRef.current;
         setNavShifted(shifted);
-        if (blog && map && toc && title) {
+        if (blog && map && toc && title && authButton) {
           toc.style.setProperty('--home-title-height', `${title.offsetHeight}px`);
           const tocRect = toc.getBoundingClientRect();
           const titleRect = title.getBoundingClientRect();
+          const authRect = authButton.getBoundingClientRect();
           const contrast = {
             blog: blog.getBoundingClientRect(),
             incoming: blog.previousElementSibling?.getBoundingClientRect(),
@@ -110,6 +122,11 @@ const Home = () => {
             x: titleRect.left + titleRect.width / 2,
             y: titleRect.top + titleRect.height / 2,
           }));
+          setAuthLight(isHomeBackgroundLight({
+            ...contrast,
+            x: authRect.left + authRect.width / 2,
+            y: authRect.top + authRect.height / 2,
+          }));
         }
         frame = 0;
       });
@@ -121,11 +138,13 @@ const Home = () => {
     const map = document.getElementById('map');
     const toc = tocRef.current;
     const title = titleRef.current;
+    const authButton = authRef.current;
     const observer = window.ResizeObserver && new ResizeObserver(updateNav);
     const classObserver = new MutationObserver(updateNav);
     if (blog && observer) observer.observe(blog);
     if (toc && observer) observer.observe(toc);
     if (title && observer) observer.observe(title);
+    if (authButton && observer) observer.observe(authButton);
     if (toc) toc.addEventListener('transitionend', updateNav);
     if (title) title.addEventListener('transitionend', updateNav);
     if (blog) classObserver.observe(blog, { attributes: true, attributeFilter: ['class'] });
@@ -174,7 +193,7 @@ const Home = () => {
 
   return (
     <div className="Home-Page home-page" style={{ '--home-dark-paper': `rgb(${darkBackground.join(', ')})` }}>
-      <div className="home-utilities">
+      <div className="home-utilities auth-utilities-position">
         <form className="home-search" onSubmit={submitSearch}>
           <input
             value={searchQuery}
@@ -183,8 +202,14 @@ const Home = () => {
             aria-label="Search the blog"
           />
         </form>
-        <button type="button" className="home-auth" onClick={handleAuth}>
-          {user ? 'Logout' : 'Login'}
+        <button
+          ref={authRef}
+          type="button"
+          className={`${user ? 'home-auth' : 'lock-control'}${authLight ? ' is-light' : ''}`}
+          aria-label={user ? 'Logout' : 'Login'}
+          onClick={handleAuth}
+        >
+          {user ? 'Logout' : <LockIcon />}
         </button>
       </div>
 
@@ -203,12 +228,18 @@ const Home = () => {
           <a href="#map" onClick={(event) => { event.preventDefault(); scrollTo('map'); }}><span>Map</span><i>II</i></a>
           <a href="#about" onClick={(event) => { event.preventDefault(); scrollTo('about'); }}><span>About</span><i>III</i></a>
           <a href="#dinagpt" onClick={(event) => { event.preventDefault(); scrollTo('dinagpt'); }}><span>DinaGPT</span><i>IV</i></a>
+          {user?.uid && (
+            <Link to="/create" onClick={() => setActive('create')}>
+              <span>Create</span>
+              <i>V</i>
+              {/* <img className="home-toc-create-mark" src={`${process.env.PUBLIC_URL}/220.png`} alt="" /> */}
+            </Link>
+          )}
         </div>
       </nav>
 
       <section className="home-hero" aria-label="The Tree Chronicles">
-        <div className="home-hero-glow" />
-        <p>Scroll to explore</p>
+        {/* <div className="home-hero-glow" /> */}
       </section>
 
       <section className="home-chapter home-places">

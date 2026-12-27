@@ -1,0 +1,73 @@
+.lock-control {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--magic-yellow);
+  cursor: pointer;
+  display: flex;
+  height: 90px;
+  justify-content: center;
+  padding: 0;
+  text-decoration: none;
+  transition: filter 240ms ease;
+  width: 100px;
+}
+
+.lock-control:hover,
+.lock-control:focus-visible {
+  color: var(--magic-yellow);
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.lock-control.is-light,
+.lock-control.is-light:hover,
+.lock-control.is-light:focus-visible {
+  color: var(--dark-complement);
+}
+
+.auth-utilities-position {
+  position: fixed;
+  /* Keep the same viewport offset on pages with and without a scrollbar. */
+  right: calc(24px - (100vw - 100%));
+  top: 18px;
+  z-index: 1200;
+}
+
+.lock-icon {
+  background-color: currentColor;
+  display: block;
+  height: 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transform-origin: 50% 20%;
+  transition: transform 240ms ease;
+  width: 100%;
+}
+
+.lock-control:hover .lock-icon,
+.lock-control:focus-visible .lock-icon {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+@media (max-width: 767px) {
+  .auth-utilities-position {
+    right: calc(8px - (100vw - 100%));
+    top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lock-control,
+  .lock-icon {
+    transition: none;
+  }
+
+  .lock-control:hover .lock-icon,
+  .lock-control:focus-visible .lock-icon {
+    transform: none;
+  }
+}
