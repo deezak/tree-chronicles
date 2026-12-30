@@ -151,3 +151,86 @@ test('switches the scrollbar with the table of contents and restores it on exit'
   expect(root).not.toHaveClass('home-scrollbar-light');
   jest.restoreAllMocks();
 });
+
+test('uses the light-background colors over the about section', async () => {
+  const frames = [];
+  auth.onAuthStateChanged.mockImplementation(() => () => {});
+  getDocs.mockResolvedValue({ forEach: () => {}, docs: [] });
+  const aboutRect = { top: 0, bottom: 1000, height: 1000 };
+  isHomeBackgroundLight.mockImplementation(({ blog }) => blog === aboutRect);
+  jest.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+    frames.push(callback);
+    return frames.length;
+  });
+  jest.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+
+  const { unmount } = render(
+    <MemoryRouter>
+      <Home setActive={jest.fn()} />
+    </MemoryRouter>
+  );
+  await act(async () => {});
+  document.getElementById('about').getBoundingClientRect = () => aboutRect;
+  act(() => frames.shift()());
+
+  expect(screen.getByRole('navigation', { name: 'Table of contents' })).toHaveClass('is-light');
+  expect(screen.getByRole('button', { name: 'Return to top' })).toHaveClass('is-light');
+  expect(screen.getByRole('button', { name: 'Login' })).toHaveClass('is-light');
+  expect(document.documentElement).toHaveClass('home-scrollbar-light');
+  unmount();
+  jest.restoreAllMocks();
+});
+
+test('mobile menu navigates to home sections and shows create only when signed in', async () => {
+  let updateUser;
+  const originalWidth = window.innerWidth;
+  const originalMatchMedia = window.matchMedia;
+  window.innerWidth = 375;
+  auth.onAuthStateChanged.mockImplementation(callback => {
+    updateUser = callback;
+    return () => {};
+  });
+  getDocs.mockResolvedValue({ forEach: () => {}, docs: [] });
+  jest.spyOn(window, 'requestAnimationFrame').mockReturnValue(1);
+  jest.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+  const scrollIntoView = jest.fn();
+  window.matchMedia = jest.fn().mockReturnValue({
+    matches: true,
+    addListener: jest.fn(),
+    removeListener: jest.fn(),
+  });
+
+  const { unmount } = render(
+    <MemoryRouter>
+      <Home setActive={jest.fn()} />
+    </MemoryRouter>
+  );
+  await act(async () => {});
+
+  fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+  const navigation = await screen.findByRole('navigation', { name: 'Mobile navigation' });
+  ['Blog', 'Map', 'About', 'DinaGPT', 'Login'].forEach(label => {
+    expect(within(navigation).getByRole('link', { name: label })).toBeInTheDocument();
+  });
+  expect(within(navigation).queryByRole('link', { name: 'Create' })).not.toBeInTheDocument();
+
+  document.getElementById('map').scrollIntoView = scrollIntoView;
+  fireEvent.click(within(navigation).getByRole('link', { name: 'Map' }));
+  expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto', block: 'start' });
+  expect(window.location.hash).toBe('#map');
+  expect(screen.getByRole('button', { name: 'Open navigation menu' })).toHaveAttribute('aria-expanded', 'false');
+
+  act(() => updateUser({ uid: 'user-id' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+  const signedInNavigation = await screen.findByRole('navigation', { name: 'Mobile navigation' });
+  expect(within(signedInNavigation).getByRole('link', { name: 'Create' })).toHaveAttribute('href', '/create');
+  expect(within(signedInNavigation).queryByRole('link', { name: 'Login' })).not.toBeInTheDocument();
+  fireEvent.click(within(signedInNavigation).getByRole('button', { name: 'Logout' }));
+  expect(signOut).toHaveBeenCalledWith(auth);
+
+  unmount();
+  window.innerWidth = originalWidth;
+  window.matchMedia = originalMatchMedia;
+  window.history.replaceState(null, '', '/');
+  jest.restoreAllMocks();
+});

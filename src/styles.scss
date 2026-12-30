@@ -340,7 +340,7 @@ $yellow:#f5bc04;
 
 .navbar-nav {
  flex-direction: row !important;
- cursor: pointer;   
+ cursor: var(--cursor-pointer);
 }
 
 // form
@@ -1193,7 +1193,7 @@ main {
 	position: relative;
 	overflow: hidden;
 	z-index: 5;
-	cursor: pointer;
+	cursor: var(--cursor-pointer);
 }
 
 .trending-img-size {
@@ -1341,7 +1341,7 @@ main {
 	right: 20px;
 	z-index: 999;
 	@include transition(.5s);
-	cursor: pointer;
+	cursor: var(--cursor-pointer);
 	z-index: 1;
 	span {
 		width: 50px;
@@ -1362,7 +1362,7 @@ main {
 //   Card
 .related-content {
 	border-radius: 20px;
-	cursor: pointer;
+	cursor: var(--cursor-pointer);
   }
 
 // Comment

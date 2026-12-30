@@ -39,12 +39,12 @@ const About = () => {
           <div className="passenger">
             <p>passenger</p>
             <h4>Dina<br/>Zakaria</h4>
-            <img className="barcode" src='./qr.png' alt="qr code" />
+            {/* <img className="barcode" src='./qr.png' alt="qr code" /> */}
           </div>
         </div>
 
         
-        <div className = "all-flight-info">
+        {/* <div className = "all-flight-info">
           <div className="flight-info row">
             <div className="info">
               <p>origin</p>
@@ -73,8 +73,8 @@ const About = () => {
               <h4>SOON</h4>
             </div>
           </div>
-        </div>
-        <img className="squiggle" src="./squiggle.png" style={{filter:"invert(0.85)"}}alt="marker line"/>
+        </div> */}
+        {/* <img className="squiggle" src="./squiggle.png" style={{filter:"invert(0.85)"}}alt="marker line"/> */}
 
         {/* <div className="flight-date">Flight Time: ASAP</div> */}
         {/* <div className="barcode"> */}

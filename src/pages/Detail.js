@@ -72,7 +72,7 @@ return (
                         <>
                             <img src="../delete.png" alt="X" 
                             className='delete-picture-button'
-                            style={{filter:"invert(0.9)", zIndex:"1000",cursor: 'pointer'}}
+                            style={{filter:"invert(0.9)", zIndex:"1000",cursor: 'var(--cursor-pointer)'}}
                             onClick={() => handlePicDelete(id, imageUrl)}/>
                         </>
                         ):(<></>)}

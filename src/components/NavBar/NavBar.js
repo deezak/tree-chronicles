@@ -37,7 +37,7 @@ const NavBar = ({setActive, user, handleLogout, isDetail}) => {
 
   return (
     <>
-      {(isMobile || isDetail ) && <div className="std-nav-bar-wrapper">
+      {(isMobile || isDetail ) && <div className={`std-nav-bar-wrapper${location.pathname === '/login' ? ' login-nav' : ''}`}>
         <nav style={{display:"flex", flexDirection:"row", justifyContent:"space-between",height:"100%", width:"100%", alignItems:"center"}}>
           
           <SideBar className="list-left" user={user} setActive={setActive} handleLogout = {handleLogout}style={{position:"relative"}}></SideBar>

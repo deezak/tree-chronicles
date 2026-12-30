@@ -1,3 +1,30 @@
+.about-layout::before {
+  /* background: #e9e5dd url("../assets/images/gridpaper.jpg") center / cover no-repeat; */
+  content: "";
+  inset: 0;
+  position: fixed;
+  z-index: -1;
+}
+
+.about-layout {
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.about-layout .disclaimer h3,
+.about-layout .passenger h4,
+.about-chapter .disclaimer h3,
+.about-chapter .passenger h4 {
+  color: var(--scrapbook-accent);
+}
+
+.about-layout .ticket-body p,
+.about-chapter .ticket-body p,
+.about-layout .ticket.dark,
+.about-chapter .ticket.dark {
+  color: var(--grey-accent);
+}
+
   /* small mobile */
   @media (max-width: 426px) {
     .squiggle{
@@ -107,7 +134,7 @@
     }
     .ticket.dark {
       /* background-color: var(--dark-complement); */
-      background-image: url("../assets/images/grid-rip.png");
+      /* background-image: url("../assets/images/grid-rip.png"); */
       background-size: cover;
       color: white;
       box-shadow: 0px 0px 25px #ffffff0f;
@@ -226,7 +253,7 @@
     }
     .ticket.dark {
       /* background-color: var(--dark-complement); */
-      background-image: url("../assets/images/grid-rip.png");
+      /* background-image: url("../assets/images/grid-rip.png"); */
       background-size: cover;
       color: white;
       box-shadow: 0px 0px 25px #ffffff0f;
@@ -346,7 +373,7 @@
     }
     .ticket.dark {
       /* background-color: var(--dark-complement); */
-      background-image: url("../assets/images/grid-rip.png");
+      /* background-image: url("../assets/images/grid-rip.png"); */
       color: white;
       background-size: contain;
       box-shadow: 0px 0px 25px #ffffff0f;
@@ -392,7 +419,7 @@
 
   }
   .ticket.dark {
-    background-image: url("../assets/images/grid-rip.png");
+    /* background-image: url("../assets/images/grid-rip.png"); */
     color: white;
     box-shadow: 0px 0px 25px #ffffff0f;
     background-size: cover;

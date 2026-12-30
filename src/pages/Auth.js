@@ -153,7 +153,7 @@ const handleAuth = async(e) => {
                     <div className="text-center justify-content-center">
                         <p className="small fw-bold mt-2 pt-1 mb-0">
                             Don't have an account?&nbsp;&nbsp;
-                            <span  style={{textDecoration:"none", cursor:"pointer", color: "var(--navyBlue)"}}
+                            <span  style={{textDecoration:"none", cursor:"var(--cursor-pointer)", color: "var(--navyBlue)"}}
                             onClick={() => setSignUp(true)}>
                                 Sign Up
                             </span>
@@ -165,7 +165,7 @@ const handleAuth = async(e) => {
                        <div className="text-center justify-content-center">
                         <p className="small fw-bold mb-0">
                             Already have an account?&nbsp;&nbsp;
-                            <span style={{textDecoration:"none", cursor:"pointer", color: "var(--navyBlue)"}}
+                            <span style={{textDecoration:"none", cursor:"var(--cursor-pointer)", color: "var(--navyBlue)"}}
                             onClick={() => setSignUp(false)}>
                                 Sign In
                             </span>

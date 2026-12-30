@@ -155,14 +155,19 @@ transition: all 0.5s ease;
 }
 
 .cobe-globe canvas {
+  cursor: var(--cursor-grab);
   display: block;
   aspect-ratio: 1 / 1;
+}
+
+.cobe-globe canvas.is-grabbing {
+  cursor: var(--cursor-grabbing);
 }
 
 .cobe-polaroid {
   appearance: none;
   border: 0;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   font: inherit;
   position: absolute;
   width: 54px;
@@ -243,7 +248,7 @@ transition: all 0.5s ease;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 50%;
   color: #fff;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   display: flex;
   font-size: 2rem;
   height: 44px;
@@ -347,7 +352,7 @@ transition: all 0.5s ease;
   background: #292a2a;
   border: 1px solid #292a2a;
   color: #f4eddd;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   font-family: "bugoth", sans-serif;
   letter-spacing: 0.05em;
   margin-top: 0.5rem;

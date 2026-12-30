@@ -9,10 +9,13 @@ import BigTitle from '../components/BigTitle/BigTitle';
 import BlogPost from '../components/BlogPost';
 import PaperTransition from '../components/PaperTransition/PaperTransition';
 import LockIcon from '../components/ui/LockIcon';
+import SideBar from '../components/SideBar/SideBar';
+import useWindowSize from '../components/useWindowSize';
 import Maps from './Maps';
 import About from './About';
 import AskMe from './AskMe';
 import blogBackground from '../assets/images/43.jpg';
+import aboutBackground from '../assets/images/gridpaper.jpg';
 import { isHomeBackgroundLight } from '../homeMotion';
 
 const noopSetActive = () => {};
@@ -20,6 +23,7 @@ const darkBackground = [23, 21, 15];
 
 const Home = ({ setActive }) => {
   const navigate = useNavigate();
+  const { width } = useWindowSize();
   const [uniqueCountryCount, setUniqueCountryCount] = useState(0);
   const [uniqueCityCount, setUniqueCityCount] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -94,39 +98,33 @@ const Home = ({ setActive }) => {
         const shifted = window.scrollY > window.innerHeight * 0.28;
         const blog = document.getElementById('blog');
         const map = document.getElementById('map');
+        const about = document.getElementById('about');
+        const dinagpt = document.getElementById('dinagpt');
         const toc = tocRef.current;
         const title = titleRef.current;
         const authButton = authRef.current;
         setNavShifted(shifted);
-        if (blog && map && toc && title && authButton) {
+        if (blog && map && about && dinagpt && toc && title && authButton) {
           toc.style.setProperty('--home-title-height', `${title.offsetHeight}px`);
-          const tocRect = toc.getBoundingClientRect();
-          const titleRect = title.getBoundingClientRect();
-          const authRect = authButton.getBoundingClientRect();
-          const contrast = {
-            blog: blog.getBoundingClientRect(),
-            incoming: blog.previousElementSibling?.getBoundingClientRect(),
-            outgoing: blog.nextElementSibling?.getBoundingClientRect(),
-            incomingActive: blog.classList.contains('paper-transition-active'),
-            outgoingActive: map.classList.contains('paper-transition-active'),
+          // Each light section, paired with the dark section that follows it.
+          const contrasts = [[blog, map], [about, dinagpt]].map(([section, next]) => ({
+            blog: section.getBoundingClientRect(),
+            incoming: section.previousElementSibling?.getBoundingClientRect(),
+            outgoing: section.nextElementSibling?.getBoundingClientRect(),
+            incomingActive: section.classList.contains('paper-transition-active'),
+            outgoingActive: next.classList.contains('paper-transition-active'),
             width: window.innerWidth,
             height: window.innerHeight,
+          }));
+          const isLightBehind = element => {
+            const rect = element.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            return contrasts.some(contrast => isHomeBackgroundLight({ ...contrast, x, y }));
           };
-          setTocLight(isHomeBackgroundLight({
-            ...contrast,
-            x: tocRect.left + tocRect.width / 2,
-            y: tocRect.top + tocRect.height / 2,
-          }));
-          setTitleLight(isHomeBackgroundLight({
-            ...contrast,
-            x: titleRect.left + titleRect.width / 2,
-            y: titleRect.top + titleRect.height / 2,
-          }));
-          setAuthLight(isHomeBackgroundLight({
-            ...contrast,
-            x: authRect.left + authRect.width / 2,
-            y: authRect.top + authRect.height / 2,
-          }));
+          setTocLight(isLightBehind(toc));
+          setTitleLight(isLightBehind(title));
+          setAuthLight(isLightBehind(authButton));
         }
         frame = 0;
       });
@@ -136,6 +134,8 @@ const Home = ({ setActive }) => {
     window.addEventListener('resize', updateNav);
     const blog = document.getElementById('blog');
     const map = document.getElementById('map');
+    const about = document.getElementById('about');
+    const dinagpt = document.getElementById('dinagpt');
     const toc = tocRef.current;
     const title = titleRef.current;
     const authButton = authRef.current;
@@ -148,7 +148,10 @@ const Home = ({ setActive }) => {
     if (toc) toc.addEventListener('transitionend', updateNav);
     if (title) title.addEventListener('transitionend', updateNav);
     if (blog) classObserver.observe(blog, { attributes: true, attributeFilter: ['class'] });
-    if (map) classObserver.observe(map, { attributes: true, attributeFilter: ['class'] });
+    if (about && observer) observer.observe(about);
+    [map, about, dinagpt].forEach(section => {
+      if (section) classObserver.observe(section, { attributes: true, attributeFilter: ['class'] });
+    });
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener('scroll', updateNav);
@@ -198,7 +201,7 @@ const Home = ({ setActive }) => {
           <input
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Search"
+            placeholder="Search..."
             aria-label="Search the blog"
           />
         </form>
@@ -212,6 +215,12 @@ const Home = ({ setActive }) => {
           {user ? 'Logout' : <LockIcon />}
         </button>
       </div>
+
+      {width < 768 && (
+        <div className="home-mobile-menu">
+          <SideBar setActive={setActive} user={user} handleLogout={handleAuth} onSectionSelect={scrollTo} />
+        </div>
+      )}
 
       <button
         ref={titleRef}
@@ -271,7 +280,7 @@ const Home = ({ setActive }) => {
         <Maps setActive={noopSetActive} />
       </section>
 
-      <PaperTransition backgroundColor={darkBackground} targetId="about" />
+      <PaperTransition backgroundImage={aboutBackground} targetId="about" />
       <section id="about" className="home-chapter about-chapter">
         <div className="chapter-content about-content">
           <h2>About Me</h2>
