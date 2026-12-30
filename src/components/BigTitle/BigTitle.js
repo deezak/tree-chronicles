@@ -13,7 +13,7 @@ const BigTitle = () => {
         text={text}
         mode="pixel"
         animation="scramble"
-        columns={170}
+        columns={180}
         fontSize={30}
         loop={false}
         textAlign="left"

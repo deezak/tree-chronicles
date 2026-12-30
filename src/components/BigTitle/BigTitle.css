@@ -27,8 +27,8 @@
 }
 
 .big-title-pixel-art {
-    max-width: 100%;
-    width: clamp(14rem, 42vw, 35rem);
+    /* max-width: 100%; */
+    /* width: clamp(14rem, 42vw, 35rem); */
 }
 
 .little-title-pixel-art{

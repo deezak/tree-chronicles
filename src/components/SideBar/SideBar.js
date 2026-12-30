@@ -6,7 +6,7 @@ import {useState} from 'react'  ;
 import { Link } from 'react-router-dom';
 import './SideBar.css';
 
-const SideBar = ({setActive, user, handleLogout}) => {
+const SideBar = ({setActive, user, handleLogout, onSectionSelect}) => {
   const [show, setShow] = useState(false);  
   const closeSidebar = () => setShow(false);  
   const showSidebar = () => setShow(true); 
@@ -19,16 +19,48 @@ const SideBar = ({setActive, user, handleLogout}) => {
       {/* <Button variant="primary" onClick={showSidebar}>  
         Launch Sidebar  
       </Button> */}
-      <div className="side-menu-button" variant="primary" onClick={showSidebar}>
-        <img src="../eye-open.png" alt="eye-open" className='eye-menu-bar' style={{transform:"scale(0.8)", filter:"invert(0.9)"}}/>
-     </div>  
-      <Offcanvas show={show} onHide={closeSidebar} style={{backgroundColor:"var(--dark-complement)", width:"auto", fontFamily:"thuluth"}}>  
+      <button type="button" className="side-menu-button" onClick={showSidebar} aria-label="Open navigation menu" aria-expanded={show}>
+        <img src={`${process.env.PUBLIC_URL}/eye-open.png`} alt="" className='eye-menu-bar' style={{transform:"scale(0.8)", filter:"invert(0.9)"}}/>
+      </button>
+      <Offcanvas show={show} onHide={closeSidebar} className={onSectionSelect ? 'home-side-menu' : undefined} backdropClassName={onSectionSelect ? 'home-side-menu-backdrop' : undefined} aria-label="Navigation menu" style={{backgroundColor:"var(--dark-complement)", width:"auto", fontFamily:"thuluth"}}>
+        {onSectionSelect && <Offcanvas.Header closeButton closeVariant="white" />}
         {/* <Offcanvas.Header >  
           <Offcanvas.Title className='side-bar-title'></Offcanvas.Title>  
         </Offcanvas.Header>   */}
         <Offcanvas.Body style={{paddingTop:"6vh"}}>  
           {/* Some dummy text, we can have any text or element at at this place.   */}
-          <ul className='side-bar-list-down'>
+          {onSectionSelect ? (
+            <nav aria-label="Mobile navigation">
+              <ul className="side-bar-list-down">
+                {[
+                  ['blog', 'Blog'],
+                  ['map', 'Map'],
+                  ['about', 'About'],
+                  ['dinagpt', 'DinaGPT'],
+                ].map(([id, label]) => (
+                  <li className="side-bar-list" key={id}>
+                    <a href={`#${id}`} onClick={(event) => {
+                      event.preventDefault();
+                      closeSidebar();
+                      onSectionSelect(id);
+                    }}>{label}</a>
+                  </li>
+                ))}
+                {userId && (
+                  <li className="side-bar-list">
+                    <Link to="/create" onClick={() => { closeSidebar(); setActive('create'); }}>Create</Link>
+                  </li>
+                )}
+                <li className="side-bar-list">
+                  {userId ? (
+                    <button type="button" onClick={() => { closeSidebar(); handleLogout(); }}>Logout</button>
+                  ) : (
+                    <Link to="/login" onClick={() => { closeSidebar(); setActive('login'); }}>Login</Link>
+                  )}
+                </li>
+              </ul>
+            </nav>
+          ) : <ul className='side-bar-list-down'>
           
             <li className='side-bar-list' onClick={() => setActive("home") }><Link to="/">Home</Link></li>
             <li className='side-bar-list' onClick={() => setActive("blogs")}><Link to="/blogs">Blog</Link></li>
@@ -45,7 +77,7 @@ const SideBar = ({setActive, user, handleLogout}) => {
                 <li className='side-bar-list' onClick={() => setActive("login")}><Link to="/login">Login</Link></li>
               </>
             )}
-          </ul>
+          </ul>}
         </Offcanvas.Body>  
       </Offcanvas>  
       {/* </Container>   */}

@@ -16,7 +16,7 @@ export default function CobeGlobe({
 
   const handlePointerDown = useCallback((event) => {
     pointerInteracting.current = { x: event.clientX, y: event.clientY };
-    if (canvasRef.current) canvasRef.current.style.cursor = "grabbing";
+    if (canvasRef.current) canvasRef.current.classList.add("is-grabbing");
     isPausedRef.current = true;
   }, []);
 
@@ -28,7 +28,7 @@ export default function CobeGlobe({
     }
 
     pointerInteracting.current = null;
-    if (canvasRef.current) canvasRef.current.style.cursor = "grab";
+    if (canvasRef.current) canvasRef.current.classList.remove("is-grabbing");
     isPausedRef.current = false;
   }, []);
 
@@ -44,9 +44,11 @@ export default function CobeGlobe({
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerup", handlePointerUp, { passive: true });
+    window.addEventListener("pointercancel", handlePointerUp, { passive: true });
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
     };
   }, [handlePointerUp]);
 
@@ -70,15 +72,15 @@ export default function CobeGlobe({
         theta: 0.2,
         dark: 0,
         diffuse: 1.5,
-        mapSamples: 16000,
+        mapSamples: 10000,
         mapBrightness: 9,
         baseColor: [1, 0.78, 0.12],
-        markerColor: [0.45, 0.24, 0.02],
+        markerColor: [0, 0, 0],
         glowColor: [1, 0.86, 0.35],
         markerElevation: 0.02,
         markers: markers.map((marker) => ({
           location: marker.location,
-          size: 0.035,
+          size: 0.02,
           id: marker.id,
         })),
         arcs: [],
@@ -126,7 +128,6 @@ export default function CobeGlobe({
         style={{
           width: "100%",
           height: "100%",
-          cursor: "grab",
           opacity: 0,
           transition: "opacity 1.2s ease",
           borderRadius: "50%",

@@ -114,14 +114,14 @@ const BlogPost = ({isMap, blogs, user, id, handleDelete, framed = false}) => {
               <Link className="scrapbook-title-link" to={`/detail/${item.id}`}>
                 <h3>{item.title}</h3>
               </Link>
-              <p className = "scrapbook-info">
+              <span className="scrapbook-info">
                 <p className="scrapbook-location">
                   {[item.city, typeof item.country === "string" ? item.country : item.country?.name]
                     .filter(Boolean)
                     .join(" / ")}
                 </p>
                 {item.category && <span>{item.category}</span>}
-              </p>
+              </span>
               
               {/* <p className="scrapbook-excerpt">{item.description}</p> */}
               <div className="scrapbook-footer">

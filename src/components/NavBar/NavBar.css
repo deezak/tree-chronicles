@@ -27,6 +27,9 @@
       padding: 0vh 2vw;
       /* padding: 0vh 2vw 0vh 2vw; */
     }
+    .std-nav-bar-wrapper.login-nav {
+        min-height: 100px;
+    }
     .list-right{
         padding-right:2vw;
         width:100vw;

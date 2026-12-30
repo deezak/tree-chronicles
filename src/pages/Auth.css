@@ -31,3 +31,16 @@
   background: rgba(18, 23, 21, 0.88);
   inset: 17% 18%;
 }
+
+@media (max-width: 767px) {
+  .login.container-fluid {
+    margin-top: 12px;
+    padding: clamp(105px, 30vw, 165px) 20%;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .login.container-fluid .row {
+    --bs-gutter-x: 0;
+  }
+}
