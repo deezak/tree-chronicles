@@ -1,26 +1,9 @@
-.about-layout::before {
-  /* background: #e9e5dd url("../assets/images/gridpaper.jpg") center / cover no-repeat; */
-  content: "";
-  inset: 0;
-  position: fixed;
-  z-index: -1;
-}
-
-.about-layout {
-  isolation: isolate;
-  min-height: 100vh;
-}
-
-.about-layout .disclaimer h3,
-.about-layout .passenger h4,
 .about-chapter .disclaimer h3,
 .about-chapter .passenger h4 {
   color: var(--scrapbook-accent);
 }
 
-.about-layout .ticket-body p,
 .about-chapter .ticket-body p,
-.about-layout .ticket.dark,
 .about-chapter .ticket.dark {
   color: var(--grey-accent);
 }
@@ -562,7 +545,7 @@
   .disclaimer {
     color: var(--grey-accent);
     font-family: "thuluth";
-    font-size: 1em;
+    font-size: 1.5em;
     font-weight: 200;
     text-align: center;
     /* font-style: italic; */

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { collection, query, where, getDocs } from "firebase/firestore";
 import { db } from "../firebase";
 import BlogPost from "../components/BlogPost";
+import GlobeLoader from "../components/ui/GlobeLoader";
 import { toast } from "react-toastify";
 import { useLocation } from 'react-router-dom';
 
@@ -94,10 +95,7 @@ const SearchResult=({ user }) => {
 
       <div className="search-results">
         {loading ? (
-          <div className="blocks-loading">
-            <div className="block-loading orange"></div>
-            <div className="block-loading blue"></div>
-        </div>
+          <GlobeLoader />
         ) : searchResults.length > 0 ? (
           <BlogPost blogs={searchResults} user={user} />
         ) : (

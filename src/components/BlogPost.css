@@ -5,7 +5,23 @@
 .blog-card-flex{
     position: relative;
     z-index: 20;
+    pointer-events: none;
 
+}
+
+.blog-card-flex a {
+  pointer-events: auto;
+}
+
+.blog-card-overlay-link {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+}
+
+.blog-card-overlay-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 
 .blog-card-map{
@@ -249,6 +265,7 @@
   /* text-align: center; */
   font-size: 15px;
   text-transform: uppercase;
+  pointer-events: none;
 }
 .utility-info:after{
   content:" ";
@@ -340,7 +357,7 @@
 .edit-delete-blog{
   position: absolute;
   font-family: thuluth, serif;
-  z-index: 20;
+  z-index: 21;
   padding: 10px 10px 0px 0px;
   width: 100%;
   text-align: right;
@@ -804,6 +821,15 @@ button{
   padding: 2px 0px 0;
   position: relative;
   z-index: 1;
+  pointer-events: none;
+}
+
+.scrapbook-copy a {
+  pointer-events: auto;
+}
+
+.scrapbook-grid .blog-card-overlay-link {
+  z-index: 1;
 }
 
 .scrapbook-kicker,
@@ -859,7 +885,7 @@ button{
 .scrapbook-info {
   color: var(--scrapbook-accent);
   font-family: thuluth, serif;
-  font-size: 1rem;
+  font-size: 1.2rem;
   min-height: 0;
   display: flex;
   width: 100%;
@@ -886,7 +912,7 @@ button{
   font-weight: 400;
   letter-spacing: 0.015em;
   line-height: 1.15;
-  margin: 8px 0 4px;
+  margin: 8px 0 10px;
   padding: 0;
   text-align: left;
 }

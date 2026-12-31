@@ -1,6 +1,6 @@
 import React from 'react';
-import { render } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import BlogPost from './BlogPost';
 
 jest.mock('@fortawesome/react-fontawesome', () => ({
@@ -52,6 +52,35 @@ test('renders DitherVeil for scrapbook photos', () => {
 
   expect(container.querySelector('.scrapbook-photo-dither'))
   .toHaveAttribute('data-src', blog.imgUrls[0]);
+});
+
+test.each([true, false])('the full card links to the post (framed: %s)', (framed) => {
+  const { container } = render(
+    <MemoryRouter initialEntries={['/']}>
+      <Routes>
+        <Route path="/" element={<BlogPost blogs={[blog]} framed={framed} />} />
+        <Route path="/detail/:id" element={<p>Post detail</p>} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  const link = container.querySelector('.blog-card-overlay-link');
+  expect(link).toHaveAttribute('href', '/detail/post-1');
+  fireEvent.click(link);
+  expect(screen.getByText('Post detail')).toBeInTheDocument();
+});
+
+test('scrapbook edit and delete controls remain independent of the card link', () => {
+  const handleDelete = jest.fn();
+  render(
+    <MemoryRouter>
+      <BlogPost blogs={[blog]} framed user={{ uid: 'user-1' }} handleDelete={handleDelete} />
+    </MemoryRouter>
+  );
+
+  expect(screen.getByRole('link', { name: 'Edit A trip' })).toHaveAttribute('href', '/update/post-1');
+  fireEvent.click(screen.getByRole('button', { name: 'Delete A trip' }));
+  expect(handleDelete).toHaveBeenCalledWith(blog.id, blog.imgUrls);
 });
 
 test('rotates paper backgrounds by card position', () => {

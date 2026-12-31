@@ -126,7 +126,7 @@
     font-family: 'gothpixel';
 }
 
-.list-left a.nav-home-title{
+.list-left a.nav-home-title:not(.site-title-compact){
     font-size: 1em;
     padding: 0;
 }

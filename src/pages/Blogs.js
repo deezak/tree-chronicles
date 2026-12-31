@@ -4,6 +4,7 @@ import { ref, deleteObject } from "firebase/storage"; // Import for Firebase Sto
 import { collection, deleteDoc, doc, orderBy, query, getDocs } from 'firebase/firestore';
 import { db, storage } from '../firebase';
 import { toast } from "react-toastify";
+import GlobeLoader from '../components/ui/GlobeLoader';
 import './Blogs.css';
 
 // Lazy load components
@@ -57,10 +58,7 @@ const Blogs = ({ setActive, user, active }) => {
                 {/* <span>Collected moments, places, and stories</span> */}
             </header>
             {loading ? (
-                <div className="blocks-loading" style={{padding: "13vh 0 0 0"}}>
-                    <div className="block-loading orange"></div>
-                    <div className="block-loading blue"></div>
-                </div>
+                <GlobeLoader />
             ) : (
                 <div style={{ display: "block" }}>
                     
@@ -76,12 +74,7 @@ const Blogs = ({ setActive, user, active }) => {
                         noOfPages={noOfPages}
                         handlePageChange={handlePageChange}
                     /> */}
-                    <Suspense fallback={
-                        <div className="blocks-loading" style={{padding: "13vh 0 0 0"}}>
-                            <div className="block-loading orange"></div>
-                            <div className="block-loading blue"></div>
-                        </div>
-                    }>
+                    <Suspense fallback={<GlobeLoader />}>
                         <BlogPost
                         className="blogs-flex"
                         isMap={false}

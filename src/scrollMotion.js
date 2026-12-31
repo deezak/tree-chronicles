@@ -1,6 +1,6 @@
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-const EXCLUDED_ROOTS = 'nav, footer, form, .cobe-globe-page, .map-article-panel, .home-page';
+const EXCLUDED_ROOTS = 'nav, footer, form, .cobe-globe-page, .polaroid-focus, .home-page';
 
 export const setupScrollMotion = () => {
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
@@ -11,6 +11,9 @@ export const setupScrollMotion = () => {
     autoRaf: true,
     anchors: true,
     smoothWheel: true,
+    // Absolutely positioned pages load content without resizing <html>,
+    // so a cached scroll limit would go stale.
+    naiveDimensions: true,
     duration: 1.1,
     easing: value => 1 - Math.pow(1 - value, 4)
   });
@@ -52,6 +55,11 @@ export const setupScrollMotion = () => {
   return () => {
     revealObserver.disconnect();
     mutationObserver.disconnect();
+    // Un-hide anything not yet revealed, or the next setup (StrictMode runs
+    // effects twice) would skip it and leave it invisible.
+    document
+      .querySelectorAll('.scroll-reveal-ready:not(.scroll-reveal-visible)')
+      .forEach(element => element.classList.remove('scroll-reveal-ready'));
     lenis.destroy();
     delete window.__treeChroniclesLenis;
   };

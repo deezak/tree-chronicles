@@ -58,6 +58,7 @@ export default function CobeGlobe({
 
     let globe = null;
     let animationId;
+    let visibilityObserver;
     let phi = 0;
 
     const init = () => {
@@ -87,13 +88,23 @@ export default function CobeGlobe({
         opacity: 0.85,
       });
 
+      // Skip drawing while the globe is off screen so it can't slow down scrolling.
+      let visible = true;
+      if (window.IntersectionObserver) {
+        visibilityObserver = new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+        });
+        visibilityObserver.observe(canvas);
+      }
+
       const animate = () => {
+        animationId = requestAnimationFrame(animate);
+        if (!visible) return;
         if (!isPausedRef.current) phi += speed;
         globe.update({
           phi: phi + phiOffsetRef.current + dragOffset.current.phi,
           theta: 0.2 + thetaOffsetRef.current + dragOffset.current.theta,
         });
-        animationId = requestAnimationFrame(animate);
       };
 
       animate();
@@ -116,6 +127,7 @@ export default function CobeGlobe({
 
     return () => {
       if (animationId) cancelAnimationFrame(animationId);
+      visibilityObserver?.disconnect();
       if (globe) globe.destroy();
     };
   }, [markers, speed]);
@@ -143,7 +155,7 @@ export default function CobeGlobe({
           aria-label={`Open article: ${marker.article?.title || marker.caption}`}
           onClick={(event) => {
             event.stopPropagation();
-            onMarkerClick?.(marker);
+            onMarkerClick?.(marker, event.currentTarget);
           }}
           style={{
             positionAnchor: `--cobe-${marker.id}`,

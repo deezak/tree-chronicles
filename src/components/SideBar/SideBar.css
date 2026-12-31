@@ -18,7 +18,8 @@
     .side-bar-list-down {
       padding-top: 2vh;
     }
-    .side-bar-list-down li a {
+    .side-bar-list-down li a,
+    .home-side-menu .side-bar-list button {
       font-size: 4em;
       color:#ffe55088;
     }
@@ -112,6 +113,14 @@
   border: 0;
   cursor: var(--cursor-pointer);
   padding: 0;
+  width: clamp(160px, 24vw, 260px);
+}
+
+.side-menu-button:not(.site-title-compact) .big-title,
+.side-menu-button:not(.site-title-compact) .tree-chronicles,
+.side-menu-button:not(.site-title-compact) .big-title-pixel-art {
+  max-width: none;
+  width: 100%;
 }
 
 .home-side-menu.offcanvas {

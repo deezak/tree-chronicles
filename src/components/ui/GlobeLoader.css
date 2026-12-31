@@ -1,0 +1,35 @@
+.globe-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 35vh;
+}
+
+.globe-loader-orbit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+}
+
+/* Outweighs the map page's responsive .cobe-globe sizing. */
+.globe-loader .globe-loader-orbit .cobe-globe {
+  width: 72%;
+  pointer-events: none;
+}
+
+.globe-loader .cobe-globe canvas {
+  transition-duration: 0.3s !important;
+}
+
+.globe-loader-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
