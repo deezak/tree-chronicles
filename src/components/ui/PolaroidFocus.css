@@ -1,0 +1,87 @@
+.polaroid-focus {
+  inset: 0;
+  position: fixed;
+  z-index: 1400;
+}
+
+.polaroid-focus-backdrop {
+  background: transparent;
+  border: 0;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.polaroid-focus-card {
+  appearance: none;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.2);
+  cursor: var(--cursor-pointer);
+  display: flex;
+  flex-direction: column;
+  left: 50%;
+  padding: 1.2vw 1.2vw 0;
+  position: absolute;
+  top: 50%;
+  width: max-content;
+}
+
+/* The photo sets the card's size, so no empty area is left around it. */
+.polaroid-focus-card img {
+  align-self: center;
+  height: auto;
+  max-height: calc(55vh - 2 * clamp(1.2rem, 5vh, 3rem) - 1.2vw);
+  max-width: 47.6vw;
+  object-fit: scale-down;
+  width: auto;
+}
+
+.polaroid-focus-placeholder {
+  aspect-ratio: 1 / 1;
+  background: var(--magic-yellow);
+  width: min(47.6vw, 40vh);
+}
+
+.polaroid-focus-card span {
+  color: #333;
+  font-family: "loveletters";
+  font-size: clamp(1.2rem, 5vh, 3rem);
+  line-height: 2;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Fill the photo's width without letting a long title widen the card. */
+  min-width: 100%;
+  width: 0;
+}
+
+.polaroid-focus-card span.is-long {
+  line-height: 1.1;
+  overflow: visible;
+  overflow-wrap: break-word;
+  padding: 0.1em 0 0.3em;
+  text-wrap: balance;
+  white-space: normal;
+}
+
+.polaroid-focus.is-open .polaroid-focus-card {
+  transition: transform 600ms ease-in;
+}
+
+.polaroid-focus.is-closing {
+  pointer-events: none;
+}
+
+.polaroid-focus.is-closing .polaroid-focus-card {
+  opacity: 0;
+  /* Opacity eases in so the polaroid stays visible while it travels back. */
+  transition: transform 500ms cubic-bezier(1, -0.03, 1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid-focus .polaroid-focus-card {
+    transition-duration: 1ms;
+  }
+}

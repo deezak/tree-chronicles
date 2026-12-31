@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Mesh, Program, Renderer, Texture, Triangle } from 'ogl';
-import { createNoiseData, fragment, getCoverBounds, getPaperPhase, getTransitionProgress, vertex } from './paperShader';
+import { createSceneNoise } from './sceneNoise';
+import { fragment, getCoverBounds, getPaperPhase, getTransitionProgress, vertex } from './paperShader';
 import './PaperTransition.css';
 
 const PaperTransition = ({ backgroundImage, backgroundColor, targetId }) => {
@@ -53,8 +54,9 @@ const PaperTransition = ({ backgroundImage, backgroundColor, targetId }) => {
           dpr: Math.min(window.devicePixelRatio || 1, 2),
         });
         geometry = new Triangle(gl);
+        const noise = createSceneNoise();
         texture = new Texture(gl, {
-          image: createNoiseData(), width: 128, height: 128,
+          image: noise.data, width: noise.width, height: noise.height,
           generateMipmaps: false, flipY: false,
           minFilter: gl.LINEAR, magFilter: gl.LINEAR,
           wrapS: gl.REPEAT, wrapT: gl.REPEAT,

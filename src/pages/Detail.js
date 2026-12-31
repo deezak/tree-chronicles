@@ -5,6 +5,7 @@ import { useParams } from 'react-router-dom';
 import {doc, arrayRemove, updateDoc, getDoc} from 'firebase/firestore';
 import {db, storage} from '../firebase';
 import { Carousel } from 'react-bootstrap';
+import DitherVeil from '../components/ui/DitherVeil';
 // import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 // import { imageListClasses } from '@mui/material';
 
@@ -61,13 +62,28 @@ return (
                     </span>}
                 interval={null} > 
             {/* // Disable auto sliding */}
-                {blog?.imgUrls.map((imageUrl, index) => (
+                {blog?.imgUrls.map((imageUrl, index) => {
+                    // Each veil holds a WebGL context and browsers cap those, so only mount nearby slides.
+                    const distance = Math.abs(index - imageIndex);
+                    const isNearby = Math.min(distance, blog.imgUrls.length - distance) <= 1;
+                    return (
                     <Carousel.Item key={index}>
-                        <div className="halftone">
-                            <img src={imageUrl} className="d-block w-100" alt={`Slide ${index}`} style={{ minHeight: '100.5vh',  margin: '0 auto', objectFit: 'cover',overflow: 'hidden', // Clip the image
-                                        objectPosition:"center" }}/>
+                        <div className="detail-hero" role="img" aria-label={`Slide ${index}`}>
+                            {isNearby && (
+                                <DitherVeil
+                                    src={imageUrl}
+                                    fit="cover"
+                                    pattern="floyd"
+                                    pixelSize={1.5}
+                                    levels={5}
+                                    inkColor="#27231d"
+                                    paperColor="#F8F8F8"
+                                    revealRadius={300}
+                                    softness={0.7}
+                                    linger={1.5}
+                                />
+                            )}
                         </div>
-                        <div className="halftone-color-overlay"></div>
                         {userId ?(
                         <>
                             <img src="../delete.png" alt="X" 
@@ -78,13 +94,13 @@ return (
                         ):(<></>)}
                         
                     </Carousel.Item>
-                    
-                ))}
+                    );
+                })}
             </Carousel>
             <div className='blog-title'>
                 <div className='middle-part'>
                     <h2>{blog?.title}</h2>
-                    <span style={{ color: 'rgba(255,255,255,1)', fontFamily:"'thuluth'", fontWeight:"400"}}>                        
+                    <span style={{ color: 'rgba(255,255,255,1)', fontFamily:"'thuluth'", fontWeight:"400", fontSize:"1.5rem"}}>                        
                         {blog?.city ?(
                             <>
                                 {blog.city.toUpperCase() +", " + countryLabel.toUpperCase()}
@@ -111,7 +127,7 @@ return (
                         <h5 style={{ marginTop: '8px', marginBottom: '15px', fontSize: '20px', fontWeight: '500', color: 'rgb(94, 94, 94)', fontFamily:"bugoth" }}>Tags</h5>
                         <ul style={{ listStyle: 'none', padding: 0 , display:"flex", flexWrap:"wrap", justifyContent:"center", fontFamily:"thuluth", fontWeight:"400"}}>
                             {blog?.tags.map((tag, index) => (
-                                <li key={index} style={{ marginBottom: '0.5rem', fontSize: '1rem', backgroundColor: '#f2f2f2', borderRadius: '0.25rem', padding: '0.25rem 0.5rem', display: 'inline-block', marginRight: '0.5rem', color: '#666' }}>{tag}</li>
+                                <li key={index} style={{ marginBottom: '0.5rem', fontSize: '1.5rem', backgroundColor: '#f2f2f2', borderRadius: '0.25rem', padding: '0.25rem 0.5rem', display: 'inline-block', marginRight: '0.5rem', color: '#666' }}>{tag}</li>
                             ))}
                         </ul>
                     </div>

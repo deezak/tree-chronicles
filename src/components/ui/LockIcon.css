@@ -16,7 +16,7 @@
 .lock-control:hover,
 .lock-control:focus-visible {
   color: var(--magic-yellow);
-  filter: drop-shadow(0 0 8px currentColor);
+  filter: drop-shadow(0 0 2px currentColor);
 }
 
 .lock-control.is-light,

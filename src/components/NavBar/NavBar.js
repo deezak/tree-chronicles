@@ -40,7 +40,7 @@ const NavBar = ({setActive, user, handleLogout, isDetail}) => {
       {(isMobile || isDetail ) && <div className={`std-nav-bar-wrapper${location.pathname === '/login' ? ' login-nav' : ''}`}>
         <nav style={{display:"flex", flexDirection:"row", justifyContent:"space-between",height:"100%", width:"100%", alignItems:"center"}}>
           
-          <SideBar className="list-left" user={user} setActive={setActive} handleLogout = {handleLogout}style={{position:"relative"}}></SideBar>
+          <SideBar className="list-left" user={user} setActive={setActive} handleLogout = {handleLogout} compactTitle={isDetail || location.pathname === '/login'} style={{position:"relative"}}></SideBar>
           
         </nav>
         <ul className="list-right" style={{paddingLeft:"0rem"}}>
@@ -50,7 +50,7 @@ const NavBar = ({setActive, user, handleLogout, isDetail}) => {
      {(isTablet && !isDetail )&& <div className="std-nav-bar-wrapper">
       <nav style={{display:"flex", flexDirection:"row", justifyContent:"space-between", height:"100%",width:"100%", alignItems:"center"}}>
           
-          <SideBar className="list-left" user={user} setActive = {setActive}style={{position:"relative"}}></SideBar>
+          <SideBar className="list-left" user={user} setActive={setActive} handleLogout={handleLogout} compactTitle={location.pathname === '/login'} style={{position:"relative"}}></SideBar>
           
         </nav>
         <ul className="list-right">
@@ -74,7 +74,7 @@ const NavBar = ({setActive, user, handleLogout, isDetail}) => {
 
             {location.pathname !== '/' && (
               <li className="nav-home-item" onClick={() => setActive("home")}>
-                <Link to="/" className="nav-home-title" aria-label="Home">
+                <Link to="/" className={`nav-home-title${location.pathname === '/login' ? ' site-title-compact' : ''}`} aria-label="Home">
                   <BigTitle />
                 </Link>
               </li>
@@ -89,12 +89,6 @@ const NavBar = ({setActive, user, handleLogout, isDetail}) => {
             <li onClick={() => setActive("maps")}>
               <img className="overlay-markup" src="./220.png" alt="Overlay Circle" />
               <Link to="/maps">Map</Link>
-              </li>
-
-            <li onClick={() => setActive("about")}>
-              <Link to="/about">About</Link>
-              <img className="overlay-markup" src="./220.png" alt="Overlay Circle" />
-
               </li>
 
             <li onClick={() => setActive("ask-me")}>

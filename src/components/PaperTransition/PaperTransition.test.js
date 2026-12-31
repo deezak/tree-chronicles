@@ -45,6 +45,8 @@ describe('PaperTransition', () => {
     window.matchMedia = jest.fn(() => motion);
     gl = {
       LINK_STATUS: 1,
+      LINEAR: 2,
+      REPEAT: 3,
       getProgramParameter: jest.fn(() => true),
       isContextLost: jest.fn(() => false),
       getExtension: jest.fn(() => null),
@@ -67,8 +69,15 @@ describe('PaperTransition', () => {
 
     const canvas = stage.querySelector('canvas');
     const uniforms = Program.mock.results[0].value.uniforms;
+    const noiseTextureOptions = Texture.mock.calls[0][1];
     expect(stage).toHaveAttribute('aria-hidden', 'true');
     expect(canvas).not.toBeNull();
+    expect(noiseTextureOptions.width).toBe(256);
+    expect(noiseTextureOptions.height).toBe(256);
+    expect(noiseTextureOptions.minFilter).toBe(gl.LINEAR);
+    expect(noiseTextureOptions.magFilter).toBe(gl.LINEAR);
+    expect(noiseTextureOptions.wrapS).toBe(gl.REPEAT);
+    expect(noiseTextureOptions.wrapT).toBe(gl.REPEAT);
     expect(uniforms.uTime.value).toBe(1);
     const forward = uniforms.uProgress.value;
     top = -window.innerHeight * 0.6;

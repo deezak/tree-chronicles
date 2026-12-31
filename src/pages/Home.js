@@ -1,14 +1,15 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './Home.css';
 import { collection, getDocs, orderBy, query } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { auth, db } from '../firebase';
 import PlaceCounter from '../components/PlaceCounter/PlaceCounter';
 import BigTitle from '../components/BigTitle/BigTitle';
 import BlogPost from '../components/BlogPost';
 import PaperTransition from '../components/PaperTransition/PaperTransition';
 import LockIcon from '../components/ui/LockIcon';
+import GlobeLoader from '../components/ui/GlobeLoader';
 import SideBar from '../components/SideBar/SideBar';
 import useWindowSize from '../components/useWindowSize';
 import Maps from './Maps';
@@ -16,13 +17,23 @@ import About from './About';
 import AskMe from './AskMe';
 import blogBackground from '../assets/images/43.jpg';
 import aboutBackground from '../assets/images/gridpaper.jpg';
+import heroBackground from '../assets/images/collageE.jpg';
 import { isHomeBackgroundLight } from '../homeMotion';
 
 const noopSetActive = () => {};
 const darkBackground = [23, 21, 15];
+const LANDING_TIMEOUT_MS = 12000;
+
+const preloadImage = src => new Promise(resolve => {
+  const image = new Image();
+  image.onload = resolve;
+  image.onerror = resolve;
+  image.src = src;
+});
 
 const Home = ({ setActive }) => {
   const navigate = useNavigate();
+  const { hash } = useLocation();
   const { width } = useWindowSize();
   const [uniqueCountryCount, setUniqueCountryCount] = useState(0);
   const [uniqueCityCount, setUniqueCityCount] = useState(0);
@@ -37,6 +48,36 @@ const Home = ({ setActive }) => {
   const authRef = useRef(null);
   const [user, setUser] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [assetsReady, setAssetsReady] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
+  const [timedOut, setTimedOut] = useState(false);
+  const siteReady = timedOut || (!loading && assetsReady && mapReady);
+  const handleMapReady = useCallback(() => setMapReady(true), []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setTimedOut(true), LANDING_TIMEOUT_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (loading) return undefined;
+    let cancelled = false;
+    const covers = blogs.map(blog => blog.imgUrls?.[0]).filter(Boolean);
+    Promise.all([
+      ...[heroBackground, blogBackground, aboutBackground, ...covers].map(preloadImage),
+      document.fonts?.ready,
+    ]).then(() => {
+      if (!cancelled) setAssetsReady(true);
+    });
+    return () => { cancelled = true; };
+  }, [loading, blogs]);
+
+  useLayoutEffect(() => {
+    if (siteReady) return undefined;
+    const root = document.documentElement;
+    root.classList.add('home-loading');
+    return () => root.classList.remove('home-loading');
+  }, [siteReady]);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -48,7 +89,7 @@ const Home = ({ setActive }) => {
   useEffect(() => auth.onAuthStateChanged(setUser), []);
 
   useEffect(() => {
-    const id = window.location.hash.slice(1);
+    const id = hash.slice(1);
     if (!['blog', 'map', 'about', 'dinagpt'].includes(id)) return undefined;
     const frame = window.requestAnimationFrame(() => {
       const target = document.getElementById(id);
@@ -58,7 +99,7 @@ const Home = ({ setActive }) => {
       else target.scrollIntoView({ block: 'start' });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, []);
+  }, [hash, siteReady]);
 
   useEffect(() => {
     const getHomeData = async () => {
@@ -196,8 +237,13 @@ const Home = ({ setActive }) => {
 
   return (
     <div className="Home-Page home-page" style={{ '--home-dark-paper': `rgb(${darkBackground.join(', ')})` }}>
+      {!siteReady && (
+        <div className="home-landing" data-lenis-prevent>
+          <GlobeLoader />
+        </div>
+      )}
       <div className="home-utilities auth-utilities-position">
-        <form className="home-search" onSubmit={submitSearch}>
+        <form className={`home-search ${authLight ? 'is-light' : 'is-dark'}`} onSubmit={submitSearch}>
           <input
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
@@ -208,29 +254,32 @@ const Home = ({ setActive }) => {
         <button
           ref={authRef}
           type="button"
-          className={`${user ? 'home-auth' : 'lock-control'}${authLight ? ' is-light' : ''}`}
+          className={`lock-control${authLight ? ' is-light' : ''}`}
           aria-label={user ? 'Logout' : 'Login'}
           onClick={handleAuth}
         >
-          {user ? 'Logout' : <LockIcon />}
+          <LockIcon />
         </button>
       </div>
 
-      {width < 768 && (
-        <div className="home-mobile-menu">
-          <SideBar setActive={setActive} user={user} handleLogout={handleAuth} onSectionSelect={scrollTo} />
-        </div>
-      )}
-
-      <button
-        ref={titleRef}
-        type="button"
-        className={`home-toc-title${navShifted ? ' is-shifted' : ''}${titleLight ? ' is-light' : ''}`}
-        aria-label="Return to top"
-        onClick={scrollToTop}
-      >
-        <BigTitle />
-      </button>
+      <SideBar
+        setActive={setActive}
+        user={user}
+        handleLogout={handleAuth}
+        onSectionSelect={scrollTo}
+        renderTrigger={({ show, showSidebar }) => (
+          <button
+            ref={titleRef}
+            type="button"
+            className={`home-toc-title${navShifted ? ' is-shifted site-title-compact' : ''}${titleLight ? ' is-light' : ''}`}
+            aria-label={width < 1280 ? 'Open navigation menu' : 'Return to top'}
+            aria-expanded={width < 1280 ? show : undefined}
+            onClick={width < 1280 ? showSidebar : scrollToTop}
+          >
+            <BigTitle />
+          </button>
+        )}
+      />
       <nav ref={tocRef} className={`home-toc${navShifted ? ' is-shifted' : ''}${tocLight ? ' is-light' : ''}`} aria-label="Table of contents">
         <div className="home-toc-links">
           <a href="#blog" onClick={(event) => { event.preventDefault(); scrollTo('blog'); }}><span>Blog</span><i>I</i></a>
@@ -264,10 +313,7 @@ const Home = ({ setActive }) => {
         <div className="chapter-content blog-content">
           <h2>Blog</h2>
           {loading ? (
-            <div className="blocks-loading">
-              <div className="block-loading orange" />
-              <div className="block-loading blue" />
-            </div>
+            <GlobeLoader />
           ) : (
             <BlogPost isMap={false} framed blogs={blogs} />
           )}
@@ -277,13 +323,13 @@ const Home = ({ setActive }) => {
       <PaperTransition backgroundColor={darkBackground} targetId="map" />
       <section id="map" className="home-chapter map-chapter">
         <div className="chapter-heading"><h2>Map</h2></div>
-        <Maps setActive={noopSetActive} />
+        <Maps setActive={noopSetActive} onReady={handleMapReady} />
       </section>
 
       <PaperTransition backgroundImage={aboutBackground} targetId="about" />
       <section id="about" className="home-chapter about-chapter">
         <div className="chapter-content about-content">
-          <h2>About Me</h2>
+          <h2>Dina Zakaria</h2>
           <About />
         </div>
       </section>

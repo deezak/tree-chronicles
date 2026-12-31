@@ -35,3 +35,52 @@
     max-width: 100%;
     width: clamp(3.75rem, 5vw, 5rem);
 }
+
+.site-title-compact.site-title-compact {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    box-sizing: border-box;
+    cursor: var(--cursor-pointer);
+    display: flex;
+    justify-content: center;
+    left: 24px;
+    margin: 0;
+    min-height: 62px;
+    padding: 4px 0 8px;
+    position: fixed;
+    top: 18px;
+    transform: none;
+    width: 300px;
+    z-index: 1101;
+}
+
+.site-title-compact.site-title-compact .big-title {
+    align-items: center;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+}
+
+.site-title-compact.site-title-compact .big-title-pixel-art {
+    width: 26vw;
+}
+
+@media (max-width: 1279px) {
+    .site-title-compact.site-title-compact {
+        left: 8px;
+    }
+}
+
+@media (max-width: 767px) {
+    .site-title-compact.site-title-compact {
+        top: 8px;
+        width: min(180px, calc(100vw - 130px));
+    }
+
+    .site-title-compact.site-title-compact .big-title,
+    .site-title-compact.site-title-compact .tree-chronicles,
+    .site-title-compact.site-title-compact .big-title-pixel-art {
+        width: 100%;
+    }
+}

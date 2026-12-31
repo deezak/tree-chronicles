@@ -19,13 +19,56 @@ jest.mock('firebase/firestore', () => ({
   query: jest.fn(),
 }));
 jest.mock('../components/PlaceCounter/PlaceCounter', () => () => null);
-jest.mock('../components/BigTitle/BigTitle', () => () => null);
+jest.mock('../components/BigTitle/BigTitle', () => () => <span>Site logo</span>);
 jest.mock('../components/BlogPost', () => () => null);
+jest.mock('../components/ui/GlobeLoader', () => () => null);
 jest.mock('../components/PaperTransition/PaperTransition', () => () => null);
-jest.mock('./Maps', () => () => null);
+jest.mock('./Maps', () => ({ onReady }) => <button type="button" onClick={onReady}>Map ready</button>);
 jest.mock('./About', () => () => null);
 jest.mock('./AskMe', () => () => null);
 jest.mock('../homeMotion', () => ({ isHomeBackgroundLight: jest.fn() }));
+
+let originalWidth;
+let originalMatchMedia;
+
+beforeEach(() => {
+  originalWidth = window.innerWidth;
+  originalMatchMedia = window.matchMedia;
+  window.innerWidth = 1400;
+  window.matchMedia = jest.fn().mockReturnValue({
+    matches: true,
+    addListener: jest.fn(),
+    removeListener: jest.fn(),
+  });
+});
+
+afterEach(() => {
+  window.innerWidth = originalWidth;
+  window.matchMedia = originalMatchMedia;
+});
+
+test('keeps the landing loader up until data, images and map are ready', async () => {
+  const OriginalImage = window.Image;
+  window.Image = class {
+    set src(value) { Promise.resolve().then(() => this.onload()); }
+  };
+  auth.onAuthStateChanged.mockReturnValue(() => {});
+  getDocs.mockResolvedValue({ forEach: () => {}, docs: [] });
+  jest.spyOn(window, 'requestAnimationFrame').mockReturnValue(1);
+  jest.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+
+  const { container } = render(
+    <MemoryRouter><Home setActive={jest.fn()} /></MemoryRouter>
+  );
+  await act(async () => {});
+  expect(container.querySelector('.home-landing')).toBeInTheDocument();
+  expect(document.documentElement).toHaveClass('home-loading');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Map ready' }));
+  expect(container.querySelector('.home-landing')).not.toBeInTheDocument();
+  expect(document.documentElement).not.toHaveClass('home-loading');
+  window.Image = OriginalImage;
+});
 
 test('shows the create link only for a user with an id and navigates to create', async () => {
   let updateUser;
@@ -68,7 +111,7 @@ test('shows the create link only for a user with an id and navigates to create',
   jest.restoreAllMocks();
 });
 
-test('colors the login icon for its background and preserves login and logout actions', async () => {
+test('shows the lock icon in both auth states, colors it for its background, and preserves auth actions', async () => {
   let updateUser;
   const frames = [];
   auth.onAuthStateChanged.mockImplementation(callback => {
@@ -95,12 +138,19 @@ test('colors the login icon for its background and preserves login and logout ac
 
   const login = screen.getByRole('button', { name: 'Login' });
   expect(login.querySelector('.lock-icon')).toBeInTheDocument();
+  expect(login).toHaveClass('lock-control');
+  const search = screen.getByRole('textbox', { name: 'Search the blog' }).closest('form');
+  expect(search).toHaveClass('is-dark');
   login.getBoundingClientRect = () => ({ left: 100, top: 0, width: 20, height: 20 });
   act(() => frames.shift()());
   expect(login).toHaveClass('is-light');
+  expect(search).toHaveClass('is-light');
+  expect(screen.getByRole('navigation', { name: 'Table of contents' })).not.toHaveClass('is-light');
 
   act(() => updateUser({ uid: 'user-id' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Logout' }));
+  const logout = screen.getByRole('button', { name: 'Logout' });
+  expect(logout.querySelector('.lock-icon')).toBeInTheDocument();
+  fireEvent.click(logout);
   expect(signOut).toHaveBeenCalledWith(auth);
 
   act(() => updateUser(null));
@@ -175,17 +225,44 @@ test('uses the light-background colors over the about section', async () => {
 
   expect(screen.getByRole('navigation', { name: 'Table of contents' })).toHaveClass('is-light');
   expect(screen.getByRole('button', { name: 'Return to top' })).toHaveClass('is-light');
-  expect(screen.getByRole('button', { name: 'Login' })).toHaveClass('is-light');
+  const authButton = screen.getByRole('button', { name: 'Login' });
+  expect(authButton).toHaveClass('lock-control', 'is-light');
+  expect(authButton.querySelector('.lock-icon')).toBeInTheDocument();
   expect(document.documentElement).toHaveClass('home-scrollbar-light');
   unmount();
   jest.restoreAllMocks();
 });
 
-test('mobile menu navigates to home sections and shows create only when signed in', async () => {
+test('scrolls to a home section when arriving from another route', async () => {
+  const frames = [];
+  const previousLenis = window.__treeChroniclesLenis;
+  const scrollTo = jest.fn();
+  window.__treeChroniclesLenis = { scrollTo };
+  auth.onAuthStateChanged.mockImplementation(() => () => {});
+  getDocs.mockResolvedValue({ forEach: () => {}, docs: [] });
+  jest.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+    frames.push(callback);
+    return frames.length;
+  });
+  jest.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+
+  const { unmount } = render(
+    <MemoryRouter initialEntries={['/#dinagpt']}>
+      <Home setActive={jest.fn()} />
+    </MemoryRouter>
+  );
+  await act(async () => {});
+  act(() => frames.shift()());
+  expect(scrollTo).toHaveBeenCalledWith(document.getElementById('dinagpt'), { immediate: true });
+  unmount();
+  window.__treeChroniclesLenis = previousLenis;
+  jest.restoreAllMocks();
+});
+
+test.each([375, 1000])('logo menu at width %i navigates to home sections and shows create only when signed in', async width => {
   let updateUser;
-  const originalWidth = window.innerWidth;
   const originalMatchMedia = window.matchMedia;
-  window.innerWidth = 375;
+  window.innerWidth = width;
   auth.onAuthStateChanged.mockImplementation(callback => {
     updateUser = callback;
     return () => {};
@@ -207,18 +284,21 @@ test('mobile menu navigates to home sections and shows create only when signed i
   );
   await act(async () => {});
 
-  fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
-  const navigation = await screen.findByRole('navigation', { name: 'Mobile navigation' });
-  ['Blog', 'Map', 'About', 'DinaGPT', 'Login'].forEach(label => {
-    expect(within(navigation).getByRole('link', { name: label })).toBeInTheDocument();
-  });
-  expect(within(navigation).queryByRole('link', { name: 'Create' })).not.toBeInTheDocument();
-
-  document.getElementById('map').scrollIntoView = scrollIntoView;
-  fireEvent.click(within(navigation).getByRole('link', { name: 'Map' }));
-  expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto', block: 'start' });
-  expect(window.location.hash).toBe('#map');
-  expect(screen.getByRole('button', { name: 'Open navigation menu' })).toHaveAttribute('aria-expanded', 'false');
+  const logo = screen.getByRole('button', { name: 'Open navigation menu' });
+  expect(within(logo).getByText('Site logo')).toBeInTheDocument();
+  for (const [id, label] of [['blog', 'Blog'], ['map', 'Map'], ['about', 'About'], ['dinagpt', 'DinaGPT']]) {
+    fireEvent.click(logo);
+    const navigation = await screen.findByRole('navigation', { name: 'Mobile navigation' });
+    expect(within(navigation).getByRole('link', { name: label })).toHaveAttribute('href', `#${id}`);
+    expect(within(navigation).getByRole('link', { name: 'Login' })).toBeInTheDocument();
+    expect(within(navigation).queryByRole('link', { name: 'Create' })).not.toBeInTheDocument();
+    document.getElementById(id).scrollIntoView = scrollIntoView;
+    fireEvent.click(within(navigation).getByRole('link', { name: label }));
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto', block: 'start' });
+    expect(window.location.hash).toBe(`#${id}`);
+    expect(logo).toHaveAttribute('aria-expanded', 'false');
+    scrollIntoView.mockClear();
+  }
 
   act(() => updateUser({ uid: 'user-id' }));
   fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
@@ -229,7 +309,6 @@ test('mobile menu navigates to home sections and shows create only when signed i
   expect(signOut).toHaveBeenCalledWith(auth);
 
   unmount();
-  window.innerWidth = originalWidth;
   window.matchMedia = originalMatchMedia;
   window.history.replaceState(null, '', '/');
   jest.restoreAllMocks();

@@ -1,8 +1,8 @@
 import React from 'react';
 import './App.css';
-import AddEditBlog from './pages/AddEditBlog';
 import BasicLayout from "./components/BasicLayout/BasicLayout";
-import { useState } from 'react';
+import GlobeLoader from './components/ui/GlobeLoader';
+import { lazy, Suspense, useState } from 'react';
 import {
   Routes,
   Route,
@@ -11,7 +11,6 @@ import {
   Navigate,
 } from 'react-router-dom';
 import Home from './pages/Home';
-import About from './pages/About';
 import Blogs from './pages/Blogs';
 // import BlogPost from './components/BlogPost';
 import Maps from './pages/Maps';
@@ -31,6 +30,10 @@ import BlogDetailLayout from './components/BlogDetailLayout/BlogDetailLayout';
 import { ThemeProvider } from 'react-bootstrap';
 import theme from './theme';
 import { setupScrollMotion } from './scrollMotion';
+
+// Only signed-in authors need the editor and its large city list.
+const AddEditBlog = lazy(() => import('./pages/AddEditBlog'));
+
 function App() {
   const [active, setActive] = useState("home");
   const [user, setUser] = useState(null);
@@ -77,6 +80,7 @@ function App() {
         <div className="App">
         
         <ToastContainer position='top-center'></ToastContainer>
+        <Suspense fallback={<GlobeLoader />}>
         <Routes>
 
         <Route element={<StandardLayout setActive={setActive} active ={active} user={user} handleLogout={handleLogout}/>}>
@@ -89,7 +93,6 @@ function App() {
 
         <Route element={<BasicLayout setActive={setActive} active ={active} user={user} handleLogout={handleLogout}/>}>
           {/* <Route exact path='/' element={< Home setActive={setActive}/>}></Route> */}
-          <Route path='/about' element={< About setActive={setActive} active={active}/>}></Route>
           <Route path='/ask-me' element={<AskMe setActive={setActive} />} />
           <Route path='/update/:id' element={
             user?.uid ? (
@@ -116,6 +119,7 @@ function App() {
         </Route>
 
         </Routes>
+        </Suspense>
     </div>
     </ThemeProvider>
     

@@ -49,6 +49,7 @@ const BlogPost = ({isMap, blogs, user, id, handleDelete, framed = false}) => {
         const cardOverlays = getCardOverlays(item, index);
         const scrapbookCard = (
           <article className={`blog-card scrapbook-card scrapbook-card--${index % 5} scrapbook-paper--${paperVariant}`}>
+            <Link className="blog-card-overlay-link" to={`/detail/${item.id}`} aria-label={`Read ${item.title}`} />
             {cardOverlays.map((overlay, overlayIndex) => (
               <span
                 key={overlay.src}
@@ -125,9 +126,9 @@ const BlogPost = ({isMap, blogs, user, id, handleDelete, framed = false}) => {
               
               {/* <p className="scrapbook-excerpt">{item.description}</p> */}
               <div className="scrapbook-footer">
-                <Link to={`/detail/${item.id}`} className="scrapbook-read-link">
+                {/* <Link to={`/detail/${item.id}`} className="scrapbook-read-link">
                   Read Article <span aria-hidden="true">-&gt;</span>
-                </Link>
+                </Link> */}
               </div>
             </div>
           </article>
@@ -136,6 +137,7 @@ const BlogPost = ({isMap, blogs, user, id, handleDelete, framed = false}) => {
         const card = framed ? scrapbookCard : (
       <div className={isMap ? 'blog-card-map blog-card spring-fever' : 'blog-card spring-fever'} style={{ backgroundImage: `url(${item?.imgUrls[0]})`, backgroundRepeat: "no-repeat",
       backgroundSize: "cover"}}>
+        <Link className="blog-card-overlay-link" to={`/detail/${item.id}`} aria-label={`Read ${item.title}`} />
         <div className="color-overlay"></div>
         
 

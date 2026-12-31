@@ -67,10 +67,6 @@
   transform: rotate(-1deg);
 }
 
-.blocks-loading {
-  min-height: 35vh;
-}
-
 @media (max-width: 767px) {
   .blogs-page {
     padding-left: 12px;
